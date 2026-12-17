@@ -1,7 +1,5 @@
 # Frozen visual reference — Phase 1
 
-Use the user-approved second design (bright cream/pink background; orange and lilac organic shapes; fashion-style illustrated person; black bold typography with lime brush underline; four offset cards with glass, dark colorful waves, paper notes and lilac sky artwork).
+The user-approved second design: light pink/cream, orange/lilac organic shapes, confident fashion illustration, bold black typography with lime brush accent, four offset cards (warm glass, dark colorful wave, paper notes, lilac sky). No industrial or corporate style. Do not use a full-page image as the interface. Keep all text and navigation real HTML. Mouse response is restrained, home is expressive, inner content calm. Mobile is stacked and readable. Actual project content belongs to phase two.
 
-Do not return to dark industrial UI, corporate landing pages, generic bento dashboards, or a flat one-image page. Keep the personal introduction first. Use a real DOM for navigation, headings, accessible interactive cards and future content. Keep bright mode default, expressive accent colors, mild card rotations and restrained mouse response. Assets are decorative; all navigation must work independently of images.
-
-V0.4 uses compressed crops as interim visual assets. Upgrade these to high-resolution standalone artwork before final visual acceptance. Preserve phase 2 content boundaries.
+V0.5 uses separate source-image crops: portrait 606 × 640, glass/paper/sky crops resampled to 240 × 240 and wave native 144 × 130. These are higher fidelity than V0.4, not independently commissioned high-resolution originals. Do not overstate the material simulation.
