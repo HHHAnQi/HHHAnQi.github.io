@@ -7,7 +7,7 @@ import {projects,papers} from '../data/portfolio';
 <HomeCard kind="projects" href="/work.html" title="Selected Work" description="Four engineering projects, from AI infrastructure to intelligent applications." image="glass" width={240} height={240}/>
 <HomeCard kind="notes" href="/research.html" title="Research" description="Reliable language models, statistical guarantees and system evaluation." image="paper" width={240} height={240}/>
 <HomeCard kind="creative" href="/lab.html" title="Creative" accent="Lab" description="An open space for experiments, side ideas, and playful creations." image="wave" width={144} height={130}/>
-<HomeCard kind="about" href="/about.html" title="More About Me" description="A bit about my background, interests, and what drives me." image="sky" width={240} height={240}/>
+
 </section>
 <section class="home-featured" aria-label="Featured work and research">
 <div class="home-feature-panel"><div class="feature-heading"><h2>Engineering</h2><a href="/work.html">All projects →</a></div>{projects.map(p=><a class="feature-row" href={'/projects/'+p.slug+'.html'}><span><strong>{p.title}</strong><small>{p.category}</small></span><span aria-hidden="true">↗</span></a>)}</div>

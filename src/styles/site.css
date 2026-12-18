@@ -82,3 +82,7 @@ html[data-theme=dark] .inner-page{background:radial-gradient(ellipse at 95% 2%,#
 
 /* Review correction: stretch art across the full card, keep preview labels visible. */
 .work-tile{align-items:stretch}.work-tile-art{width:100%;min-width:0}.work-tile-copy{width:100%;min-width:0}.work-concept{width:100%}@media(max-width:620px){.work-tile-art{height:208px}.work-concept{gap:5px}.concept-line{padding:5px 8px}}
+
+/* Keep the creative card balanced while About content is deferred. */
+.cards>.creative{grid-column:1/-1;min-height:clamp(200px,22vw,260px)}
+@media(max-width:680px){.cards>.creative{grid-column:auto}}
