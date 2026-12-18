@@ -1,0 +1,3 @@
+# Phase 2.3 — Project source audit
+
+Reviewed public repository source snapshots: KiwiRAG 547ae3cd87ef8917a7ba4de071a896523ac81974 and Career Planning Buddy 1b563df1104545bc46af42617457f8b65ffe5c61. Read selected implementation files (RetrieveService, ParseTaskService, FixedPlanningGraph topology, CheckpointStore), architecture docs and evaluation evidence. Not a full code audit or independent experiment reproduction. Metrics carry original sample sizes and limitations. Screenshots are linked, not embedded or visually reviewed. Personal contribution attribution remains unresolved; no individual ownership claims added. Private AgentRelay and unavailable Boss-AI unchanged. Research, About, Lab and Home unchanged.
