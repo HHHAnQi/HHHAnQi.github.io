@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import NextLinks from '../components/NextLinks.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import {projects} from '../data/portfolio';
 ---
-<Base title={"Selected work — anqi."} description={"Selected work — Anqi Hu personal portfolio"} active="work"><PageHero eyebrow={"01 / BUILD & EXPLORE"} title={"Selected work"} description={"A collection of projects, prototypes and ideas — from design to working systems."} art="glass"/><section class="content" id="work"><div class="project-grid"><ProjectCard title="Engineering & systems" image="glass" variant="p1"/><ProjectCard title="AI applications" image="wave" variant="p2"/><ProjectCard title="Interface & interaction" image="sky" variant="p3"/></div></section><p class="phase-note">The structure is ready. Detailed content will be added in phase two.</p><NextLinks active="work"/></Base>
+<Base title="Selected work — anqi." description="Selected engineering projects" active="work"><PageHero eyebrow="01 / BUILD & EXPLORE" title="Selected work" description="Building reliable systems, exploring ideas and turning them into working products." art="glass"/><section class="portfolio-grid" aria-label="Selected projects">{projects.map(p=><a class="portfolio-tile" href={'/projects/'+p.slug+'.html'}><img src={'/assets/'+p.image+'.webp'} alt="" width="240" height="240"/><div><span class="kicker">{p.status}</span><h2>{p.title}</h2><p>{p.category}</p><p>{p.summary}</p><span class="go" aria-hidden="true">→</span></div></a>)}</section></Base>

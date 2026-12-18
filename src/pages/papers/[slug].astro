@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import {papers} from '../../data/portfolio';
+export function getStaticPaths(){return papers.map(paper=>({params:{slug:paper.slug},props:{paper}}))}
+const {paper}=Astro.props;
+---
+<Base title={paper.title+' — anqi.'} description={paper.summary} active="research"><article class="case-study paper-study"><a class="back-home" href="/research.html">← Research</a><header class="case-hero"><div><span class="kicker">{paper.venue} · {paper.role}</span><h1>{paper.title}</h1><p>{paper.authors}</p><div class="detail-links"><a href={paper.url}>Publication ↗</a><a href={paper.pdf}>PDF ↗</a></div></div></header><section class="case-section"><h2>Overview</h2><p>{paper.summary}</p></section>{paper.sections.map(([title,body])=><section class="case-section"><h2>{title}</h2><p>{body}</p></section>)}</article></Base>
