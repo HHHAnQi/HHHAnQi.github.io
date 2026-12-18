@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import NextLinks from '../components/NextLinks.astro';
+
+---
+<Base title={"Research & notes — anqi."} description={"Research & notes — Anqi Hu personal portfolio"} active="research"><PageHero eyebrow={"02 / QUESTIONS & IDEAS"} title={"Research & notes"} description={"A space for research, thoughtful questions and notes along the way."} art="paper"/><section class="inner-grid" aria-label="Research collections"><button class="collection projects" data-open="Publications &amp; research"><img src="/assets/glass.webp" alt=""><div><span class="kicker">01 / RESEARCH</span><h2>Publications</h2><p>Papers and selected research outputs.</p><span class="go">→</span></div></button><button class="collection notes" data-open="Writing &amp; notes"><img src="/assets/paper.webp" alt=""><div><span class="kicker">02 / NOTES</span><h2>Research notes</h2><p>Reading, questions and ongoing explorations.</p><span class="go">→</span></div></button><button class="collection creative" data-open="Methods &amp; ideas"><img src="/assets/wave.webp" alt=""><div><span class="kicker">03 / METHODS</span><h2>Methods &amp; <em>ideas</em></h2><p>Research methods and new directions.</p><span class="go">→</span></div></button></section><p class="phase-note">The structure is ready. Detailed content will be added in phase two.</p><NextLinks active="research"/></Base>

@@ -1,0 +1,4 @@
+import {readFile,access} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+for(const page of ['index','work','research','lab','about']){const html=await readFile('dist/'+page+'.html','utf8');assert.match(html,/<main id="main"/);assert.match(html,/<title>/);for(const name of ['work','research','lab','about'])assert.ok(html.includes('/'+name+'.html'),page+' missing '+name);for(const m of html.matchAll(/(?:href|src)="(\/(?!\/)[^"#?]+)(?:\?[^"]*)?"/g)){await access('dist'+m[1])}if(page==='lab')assert.match(html,/astro-island/);else assert.ok(!html.includes('<astro-island'),page+' should not hydrate React');}
+console.log('Five routes, local assets and selective hydration verified');

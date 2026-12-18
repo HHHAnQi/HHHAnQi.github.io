@@ -1,0 +1,6 @@
+---
+import {sections,type Section} from '../data/site';
+interface Props {active?:Section}
+const {active}=Astro.props;
+---
+<header><a class="brand" href="/index.html" aria-label="Anqi home">anqi<span>.</span></a><nav aria-label="Main navigation">{sections.map(p=><a href={'/'+p.key+'.html'} aria-current={active===p.key?'page':undefined}>{p.label}</a>)}</nav><button id="theme" class="theme" aria-label="Switch color theme">☾</button></header>

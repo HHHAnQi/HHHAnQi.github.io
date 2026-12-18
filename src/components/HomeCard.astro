@@ -1,0 +1,5 @@
+---
+interface Props{kind:string;href:string;title:string;accent?:string;description:string;image:string;width:number;height:number}
+const {kind,href,title,accent,description,image,width,height}=Astro.props;
+---
+<a class={'card '+kind} href={href}><div class="card-copy"><h2>{title}{accent&&<> <em>{accent}</em></>}{kind==='projects'&&<> <span class="rays" aria-hidden="true"></span></>}</h2><p>{description}</p><span class="go" aria-hidden="true">→</span></div><div class={'card-picture'+(kind==='creative'?' wave':'')}><img src={'/assets/'+image+'.webp'} alt="" width={width} height={height}/></div>{kind==='notes'&&<span class="binder" aria-hidden="true"></span>}</a>

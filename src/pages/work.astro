@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import NextLinks from '../components/NextLinks.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+---
+<Base title={"Selected work — anqi."} description={"Selected work — Anqi Hu personal portfolio"} active="work"><PageHero eyebrow={"01 / BUILD & EXPLORE"} title={"Selected work"} description={"A collection of projects, prototypes and ideas — from design to working systems."} art="glass"/><section class="content" id="work"><div class="project-grid"><ProjectCard title="Engineering & systems" image="glass" variant="p1"/><ProjectCard title="AI applications" image="wave" variant="p2"/><ProjectCard title="Interface & interaction" image="sky" variant="p3"/></div></section><p class="phase-note">The structure is ready. Detailed content will be added in phase two.</p><NextLinks active="work"/></Base>
