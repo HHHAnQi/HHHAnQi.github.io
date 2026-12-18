@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import {screenshots,layers} from '../data/experience';
 import {projects} from '../data/portfolio';
 ---
 <Base title="Selected work — anqi." description="Engineering projects across AI infrastructure, retrieval and AI applications" active="work">
 <PageHero eyebrow="ENGINEERING" title="Selected work" description="From reliable AI infrastructure to thoughtful applications. Four perspectives on building intelligent systems." art="glass"/>
-<section class="portfolio-grid" aria-label="Selected projects">{projects.map(p=><a class="portfolio-tile work-tile" href={'/projects/'+p.slug+'.html'}><div class="work-tile-art"><img src={'/assets/'+p.image+'.webp'} alt="" width="240" height="240"/></div><div class="work-tile-copy"><span class="kicker">{p.category}</span><h2>{p.title}</h2><p>{p.summary}</p><div class="topic-tags">{p.highlights.map(h=><span>{h}</span>)}</div><span class="go" aria-hidden="true">→</span></div></a>)}</section>
+<section class="portfolio-grid" aria-label="Selected projects">{projects.map(p=><a class="portfolio-tile work-tile" href={'/projects/'+p.slug+'.html'}><div class="work-tile-art">{screenshots[p.slug]?.length?<img src={screenshots[p.slug][0].src} alt={screenshots[p.slug][0].detail} width="1440" height="900" loading="lazy"/>:<div class={'work-concept '+p.slug}><span class="concept-label">Architecture preview</span>{layers[p.slug].map(row=><div class="concept-line"><span>{row.title}</span><i aria-hidden="true"></i></div>)}</div>}</div><div class="work-tile-copy"><span class="kicker">{p.category}</span><h2>{p.title}</h2><p>{p.summary}</p><div class="topic-tags">{p.highlights.map(h=><span>{h}</span>)}</div><span class="go" aria-hidden="true">→</span></div></a>)}</section>
 </Base>
