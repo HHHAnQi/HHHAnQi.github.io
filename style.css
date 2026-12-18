@@ -5,3 +5,45 @@
 html[data-theme=dark] #fluid{background:linear-gradient(140deg,#251d31,#473357)}
 .creative .card-picture{mask-image:linear-gradient(90deg,transparent 0%,#000 38%),linear-gradient(180deg,transparent 0%,#000 33%);mask-composite:intersect}
 @media(max-width:680px){.art img{mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 91%,transparent 100%);mask-composite:intersect}}
+
+/* V0.6: shared inner-page system. Home art direction remains unchanged. */
+.inner-page{background:radial-gradient(ellipse at 95% 2%,#e7d2ff88,transparent 36%),radial-gradient(ellipse at 5% 60%,#ffddca65,transparent 44%),var(--bg);min-height:100vh}
+html[data-theme=dark] .inner-page{background:radial-gradient(ellipse at 95% 2%,#69458d55,transparent 44%),var(--bg)}
+.inner-page main{min-height:70vh;padding-bottom:48px}
+.back-home{display:inline-block;margin:24px 0 5px;color:var(--muted);font-size:13px}
+.page-hero{position:relative;display:grid;grid-template-columns:1fr 220px;align-items:center;gap:35px;padding:34px 0 40px;isolation:isolate}
+.page-hero h1{font-size:clamp(45px,6.7vw,82px);letter-spacing:-.07em;line-height:1.04;margin:14px 0;overflow-wrap:anywhere}
+.page-hero h1 span{color:var(--accent)}
+.page-hero p{font-size:18px;max-width:570px;color:var(--muted);border-left:2px solid var(--accent);padding-left:16px}
+.page-art{height:175px;transform:rotate(5deg);border-radius:25px;background:linear-gradient(135deg,#fff4ed,#e5c8fb);padding:9px;border:1px solid #fff;box-shadow:0 15px 30px #6d438b20;overflow:hidden}
+.page-art img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.inner-page .content{margin:8px 0 28px;border:0;padding:0}
+.inner-page .project{padding:15px;box-shadow:0 12px 25px #73499613}
+.inner-page .project h3{font-size:20px}
+.inner-page .project-image{aspect-ratio:1.4}
+.inner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.collection{position:relative;isolation:isolate;min-height:300px;overflow:hidden;text-align:left;border:1px solid #fff;border-radius:23px;padding:23px;box-shadow:0 12px 28px #73499624;display:flex;align-items:end;transition:transform .3s,box-shadow .3s}
+.collection:hover{transform:translateY(-6px);box-shadow:0 18px 35px #73499635}
+.collection:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at var(--mx,50%) var(--my,50%),#ffffff77,transparent 60%);pointer-events:none}
+.collection img{position:absolute;top:15px;right:15px;width:46%;aspect-ratio:1;object-fit:cover;border-radius:16px;opacity:.85;z-index:-1}
+.collection h2{font-size:30px;letter-spacing:-.05em;line-height:1.1;margin:8px 0}
+.collection p{font-size:14px;max-width:220px}
+.collection em{color:var(--lime)}
+.about-layout{display:grid;grid-template-columns:minmax(180px,320px) 1fr;gap:35px;align-items:center;background:var(--panel);border:1px solid #fff8;border-radius:25px;padding:28px}
+.about-photo img{display:block;width:100%;height:auto;border-radius:18px}
+.about-layout h2{font-size:30px;letter-spacing:-.04em}
+.about-layout p{margin:10px 0;color:var(--muted)}
+.about-layout .content{margin-top:24px}
+.phase-note{font-size:13px;color:var(--muted);margin:24px 0 40px}
+.next-links{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:14px;margin:0;padding-top:25px;border-top:1px solid var(--line);font-size:14px}
+.next-links a{padding:9px 15px;border:1px solid var(--line);border-radius:99px;background:var(--panel)}
+.next-links a:after{display:none}
+.inner-page .experiment{box-shadow:0 12px 28px #73499618}
+.inner-page #material{min-height:350px}
+@keyframes page-in{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.inner-page main{animation:page-in .38s ease-out both}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+@media(max-width:850px){.inner-grid{grid-template-columns:1fr 1fr}.page-hero{grid-template-columns:1fr 155px}.page-art{height:145px}}
+@media(max-width:680px){.page-hero{grid-template-columns:1fr;gap:15px;padding:22px 0 28px}.page-art{display:none}.page-hero p{font-size:16px}.inner-grid,.about-layout{grid-template-columns:1fr}.collection{min-height:235px}.about-photo{max-width:240px}.about-layout{padding:18px}.inner-page #material{min-height:240px}.next-links{width:100%;justify-content:flex-start;order:0}.inner-page main{padding-bottom:15px}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation-duration:0s!important}}

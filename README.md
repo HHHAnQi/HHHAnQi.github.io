@@ -1,5 +1,5 @@
-# anqi. — Creative Personal Space V0.5
+# anqi. — Creative Personal Space V0.6
 
-Phase one, reference-led refinement. Separate full-source portrait crop (606 × 640) and individual card art, bright default, CSS glass/hover effects, WebGL color-field shader with CSS fallback, responsive navigation and sections, material experiment, persistent theme. Fictional avatar and artwork crops are not real photographs. No phase-two project data. No backend or external dependencies. GitHub Pages serves main/root. The shader is an artistic approximation, not physically simulated glass.
+Phase one: approved reference-led home retained, four independent static pages (Work, Research, Lab, About), shared stylesheet and optional interaction script, persistent theme, native navigation and progressive cross-document View Transitions. Home retains WebGL color field; inner pages use calm CSS gradients. All project and publication entries are explicit placeholders; Lab is functional. No backend or dependencies. GitHub Pages main/root.
 
-See docs/DESIGN_REFERENCE.md for the frozen visual constraints. V0.4 is retained in Git history.
+See docs/DESIGN_REFERENCE.md. V0.5 remains in Git history. Framework migration is a later stage.
