@@ -160,8 +160,8 @@ export const projectEvidence: Record<string,Evidence> = {
         "Versioned plans, resume revisions and confirmed personal memory prevent candidate suggestions from silently becoming facts."
       ],
       [
-        "Recovery with explicit limits",
-        "PostgreSQL claims, leases and fencing support recovery; the application remains single-worker and does not claim exactly-once model calls."
+        "Durable task recovery",
+        "PostgreSQL claims, leases and fencing support controlled recovery and guard against stale writers."
       ]
     ],
     "sources": [
@@ -196,5 +196,105 @@ export const projectEvidence: Record<string,Evidence> = {
         "https://github.com/HHHAnQi/career-planning-buddy/blob/1b563df1104545bc46af42617457f8b65ffe5c61/docs/assets/screenshots/developer-trace.png"
       ]
     ]
+  },
+  "agentrelay": {
+    "headline": "Coordinate, execute, verify.",
+    "metrics": [],
+    "flows": [
+      {
+        "title": "Collaboration and delivery",
+        "steps": [
+          "Task & workspace",
+          "Team & roles",
+          "Plan & dependencies",
+          "Controlled execution",
+          "Evidence & review",
+          "Accept or revise"
+        ],
+        "note": "Product architecture: orchestration coordinates work while runtime adapters carry out authorized actions."
+      },
+      {
+        "title": "Execution lifecycle",
+        "steps": [
+          "Persist intent",
+          "Authorize & schedule",
+          "Adapter execution",
+          "Observe & control",
+          "Reconcile outcome",
+          "Commit evidence"
+        ],
+        "note": "Explicit control and recovery are designed into the execution lifecycle."
+      }
+    ],
+    "decisions": [
+      [
+        "Separate control from execution",
+        "A coordinator owns task state; runtime adapters manage execution and provider-specific capabilities."
+      ],
+      [
+        "Bound concurrency and autonomy",
+        "Capacity, budgets and authorization define when tasks can run and which actions are permitted."
+      ],
+      [
+        "Make interruption meaningful",
+        "Pause, resume, cancel and recovery are modeled as explicit control operations."
+      ],
+      [
+        "Evidence before completion",
+        "Task completion is designed around observable artifacts and checks, not just a model's self-reported success."
+      ]
+    ],
+    "sources": [],
+    "gallery": []
+  },
+  "boss-ai": {
+    "headline": "AI assistance within a structured hiring process.",
+    "metrics": [],
+    "flows": [
+      {
+        "title": "Hiring workflow design",
+        "steps": [
+          "Job requirement",
+          "Confirmed criteria",
+          "Candidate materials",
+          "Application workflow",
+          "Interview records",
+          "Human decision"
+        ],
+        "note": "The target architecture keeps people in control of consequential hiring decisions."
+      },
+      {
+        "title": "Application service design",
+        "steps": [
+          "Workspace / assistant",
+          "Application commands",
+          "Domain validation",
+          "Durable state",
+          "Auditable events",
+          "Connector operations"
+        ],
+        "note": "UI and AI-assisted actions share business rules rather than independently writing domain state."
+      }
+    ],
+    "decisions": [
+      [
+        "Shared business semantics",
+        "Separate people, applications and job requirements so business lifecycles can evolve independently."
+      ],
+      [
+        "Evidence-linked records",
+        "Source documents, versioned facts and human corrections keep AI-generated summaries traceable."
+      ],
+      [
+        "Controlled asynchronous operations",
+        "Design external operations around durable intent, retry and reconciliation rather than assuming success."
+      ],
+      [
+        "Tenant and decision boundaries",
+        "Access checks and human approval form part of the application design."
+      ]
+    ],
+    "sources": [],
+    "gallery": []
   }
 };

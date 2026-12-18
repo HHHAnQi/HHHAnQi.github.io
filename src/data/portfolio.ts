@@ -1,10 +1,44 @@
-export const projects = [
+export interface Project {slug:string;title:string;category:string;image:string;summary:string;url?:string;stack:string[];highlights:string[];sections:string[][];evidence:string[][]}
+export const projects: Project[] = [
+  {
+    "slug": "agentrelay",
+    "title": "AgentRelay",
+    "category": "Agent infrastructure",
+    "image": "glass",
+    "summary": "A collaboration workspace for heterogeneous AI agents, with durable orchestration, execution control and verifiable delivery.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "asyncio",
+      "SQLite",
+      "React"
+    ],
+    "highlights": [
+      "Durable orchestration",
+      "Execution runtime",
+      "Adapter interfaces"
+    ],
+    "sections": [
+      [
+        "Product experience",
+        "Assemble a team of AI participants, delegate complex work, inspect their progress, intervene when needed and review the resulting artifacts."
+      ],
+      [
+        "System design",
+        "The product architecture separates collaboration and orchestration from execution. A shared control plane coordinates task dependencies, execution budgets, adapter capabilities and persistent task state."
+      ],
+      [
+        "Engineering focus",
+        "Deterministic state transitions, idempotent dispatch, bounded concurrency, explicit cancellation and recovery semantics, and evidence-backed task acceptance."
+      ]
+    ],
+    "evidence": []
+  },
   {
     "slug": "kiwirag",
     "title": "KiwiRAG",
     "category": "Reliable RAG infrastructure",
-    "image": "glass",
-    "status": "Public repository",
+    "image": "wave",
     "summary": "A private knowledge-base platform built around reliable ingestion, hybrid retrieval, grounded generation and evaluation.",
     "url": "https://github.com/HHHAnQi/KiwiRAG",
     "stack": [
@@ -16,24 +50,12 @@ export const projects = [
     ],
     "sections": [
       [
-        "Problem",
-        "Knowledge-intensive applications need reliable document ingestion, permission-aware retrieval and traceable answers."
+        "Product experience",
+        "Search and discuss private knowledge with traceable citations, document management and a retrieval chain that can be inspected."
       ],
       [
-        "Architecture",
-        "The pipeline combines dense and sparse retrieval, RRF, cross-encoder reranking, context budgeting and citation alignment. MySQL is the source of truth; Milvus is a derived index."
-      ],
-      [
-        "Engineering highlights",
-        "Asynchronous ingestion uses outbox, queue, leases, checkpoints, retries and dead-letter handling. Classic and experimental agentic paths share retrieval and citation infrastructure."
-      ],
-      [
-        "Evaluation",
-        "The repository reports Classic faithfulness 0.885 and recall 0.90; reranking improves faithfulness by 9.2 percentage points in its ablation. Agentic quality is close to Classic but latency is higher, so Classic remains the default."
-      ],
-      [
-        "Limits",
-        "Results are repository-reported, not independently reproduced here. Evaluation relies substantially on synthetic extractive ground truth; external GPU reranking and production traffic validation remain limitations."
+        "System design",
+        "The retrieval and generation pipeline is separated from asynchronous document ingestion. MySQL owns business state and permissions while Milvus serves a derived retrieval index."
       ]
     ],
     "evidence": [
@@ -45,14 +67,18 @@ export const projects = [
         "Architecture",
         "https://github.com/HHHAnQi/KiwiRAG/blob/main/docs/architecture/architecture-diagrams.md"
       ]
+    ],
+    "highlights": [
+      "Hybrid retrieval",
+      "Durable ingestion",
+      "Evaluation"
     ]
   },
   {
     "slug": "career-planning-buddy",
     "title": "Career Planning Buddy",
     "category": "AI application engineering",
-    "image": "wave",
-    "status": "Public repository",
+    "image": "paper",
     "summary": "An evidence-oriented career coaching workspace connecting materials, plans, daily actions and interview practice.",
     "url": "https://github.com/HHHAnQi/career-planning-buddy",
     "stack": [
@@ -64,24 +90,12 @@ export const projects = [
     ],
     "sections": [
       [
-        "Problem",
-        "Job preparation is often fragmented across resumes, job descriptions, action plans and interview feedback."
+        "Product experience",
+        "Turn career goals into actionable plans, connect resume and job evidence, practice interviews and revise plans based on feedback."
       ],
       [
-        "Architecture",
-        "A React and TypeScript interface connects to FastAPI services and a controlled LangGraph runtime. PostgreSQL stores state, events and retrieval data."
-      ],
-      [
-        "Engineering highlights",
-        "Structured output validation, governed tools, bounded repair, durable checkpoints, user confirmation and persisted SSE events support controlled execution."
-      ],
-      [
-        "Evaluation",
-        "The repository reports a frozen 90-trial evaluation with an 88.9% hard-gate pass rate and P95 latency of 28.9 seconds. Historical comparisons are not independently reproduced here."
-      ],
-      [
-        "Limits",
-        "Local deployment and single-worker operation; no demonstrated large-scale high availability. Individual contribution boundaries are not yet documented on this portfolio."
+        "System design",
+        "A React interface connects to FastAPI application services and a controlled LangGraph runtime. PostgreSQL stores durable state, events and retrieval data."
       ]
     ],
     "evidence": [
@@ -93,40 +107,42 @@ export const projects = [
         "Product overview",
         "https://github.com/HHHAnQi/career-planning-buddy/blob/main/docs/overview/product-overview.md"
       ]
-    ]
-  },
-  {
-    "slug": "agentrelay",
-    "title": "AgentRelay",
-    "category": "Multi-agent systems",
-    "image": "paper",
-    "status": "In development",
-    "summary": "An exploration of controlled AI collaboration and orchestration.",
-    "stack": [],
-    "sections": [
-      [
-        "Project overview",
-        "A work in progress exploring how multiple AI participants can collaborate on complex tasks."
-      ],
-      [
-        "Availability",
-        "Detailed implementation and evaluation material is reserved until it can be publicly shared."
-      ]
     ],
-    "evidence": []
+    "highlights": [
+      "Agent harness",
+      "Persistent context",
+      "Quality gates"
+    ]
   },
   {
     "slug": "boss-ai",
     "title": "Boss-AI",
-    "category": "Collaborative project",
+    "category": "AI recruiting workspace",
     "image": "sky",
-    "status": "Details pending",
-    "summary": "A reserved case study for a collaborative AI recruiting project.",
-    "stack": [],
+    "summary": "A recruiting workspace designed to connect structured hiring workflows, evidence-linked materials and AI-assisted collaboration.",
+    "stack": [
+      "TypeScript",
+      "React",
+      "PostgreSQL",
+      "BullMQ"
+    ],
+    "highlights": [
+      "Domain architecture",
+      "Multi-tenant design",
+      "Workflow coordination"
+    ],
     "sections": [
       [
-        "Availability",
-        "Project materials and individual contribution scope are pending verification. No implementation or performance claims are published here."
+        "Product experience",
+        "Unify job requirements, candidate materials, interview coordination and human feedback within one recruitment workspace."
+      ],
+      [
+        "Product architecture",
+        "The design separates job requirements, candidate records and individual applications. A shared application layer connects editing, workflow commands and AI-assisted drafts; authorized people retain control over hiring decisions."
+      ],
+      [
+        "Engineering focus",
+        "Tenant-aware access, versioned business records, traceable source materials, asynchronous operations and auditable human approval are core architectural priorities."
       ]
     ],
     "evidence": []
@@ -179,6 +195,32 @@ export const papers = [
         "Evidence",
         "The preprint reports experiments across six generation tasks and five LLMs. Consult the original paper for assumptions and results."
       ]
+    ]
+  }
+];
+export const researchThemes = [
+  {
+    "title": "Reliable LLM prediction",
+    "summary": "Statistical guarantees for set-valued answers under finite sampling and semantic acceptance criteria.",
+    "tags": [
+      "Conformal prediction",
+      "Risk decomposition"
+    ]
+  },
+  {
+    "title": "Reliability measurement",
+    "summary": "Understanding how evaluation choices and aggregation configurations affect answer correctness and system reliability.",
+    "tags": [
+      "LLM evaluation",
+      "System measurement"
+    ]
+  },
+  {
+    "title": "Efficient uncertainty-aware QA",
+    "summary": "Studying the relationship between scoring, calibrated set construction and computational efficiency.",
+    "tags": [
+      "Calibration",
+      "Efficiency"
     ]
   }
 ];

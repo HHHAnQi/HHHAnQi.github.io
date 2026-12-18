@@ -3,4 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import {projects} from '../data/portfolio';
 ---
-<Base title="Selected work — anqi." description="Selected engineering projects" active="work"><PageHero eyebrow="01 / BUILD & EXPLORE" title="Selected work" description="Building reliable systems, exploring ideas and turning them into working products." art="glass"/><section class="portfolio-grid" aria-label="Selected projects">{projects.map(p=><a class="portfolio-tile" href={'/projects/'+p.slug+'.html'}><img src={'/assets/'+p.image+'.webp'} alt="" width="240" height="240"/><div><span class="kicker">{p.status}</span><h2>{p.title}</h2><p>{p.category}</p><p>{p.summary}</p><span class="go" aria-hidden="true">→</span></div></a>)}</section></Base>
+<Base title="Selected work — anqi." description="Engineering projects across AI infrastructure, retrieval and AI applications" active="work">
+<PageHero eyebrow="ENGINEERING" title="Selected work" description="From reliable AI infrastructure to thoughtful applications. Four perspectives on building intelligent systems." art="glass"/>
+<section class="portfolio-grid" aria-label="Selected projects">{projects.map(p=><a class="portfolio-tile work-tile" href={'/projects/'+p.slug+'.html'}><div class="work-tile-art"><img src={'/assets/'+p.image+'.webp'} alt="" width="240" height="240"/></div><div class="work-tile-copy"><span class="kicker">{p.category}</span><h2>{p.title}</h2><p>{p.summary}</p><div class="topic-tags">{p.highlights.map(h=><span>{h}</span>)}</div><span class="go" aria-hidden="true">→</span></div></a>)}</section>
+</Base>
