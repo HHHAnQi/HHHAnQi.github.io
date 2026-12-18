@@ -17,3 +17,23 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-report
+          path: |
+            playwright-report/
+            test-results/
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: verified-static-site
+          path: dist/
+          include-hidden-files: true
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: dependency-lock
+          path: package-lock.json
