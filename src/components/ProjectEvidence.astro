@@ -1,0 +1,11 @@
+---
+import type {Evidence} from '../data/project-evidence';
+import SystemDiagram from './SystemDiagram.astro';
+interface Props {evidence:Evidence;slug:string}
+const {evidence,slug}=Astro.props;
+---
+<section class="case-section"><h2>Architecture &amp; execution</h2><SystemDiagram slug={slug}/>{evidence.flows.map(flow=><figure class="architecture-flow"><h3>{flow.title}</h3><ol>{flow.steps.map(step=><li>{step}</li>)}</ol><figcaption>{flow.note}</figcaption></figure>)}</section>
+<section class="case-section"><h2>Engineering decisions</h2><div class="decision-grid">{evidence.decisions.map(([title,body])=><article><h3>{title}</h3><p>{body}</p></article>)}</div></section>
+{evidence.metrics.length>0&&<section class="case-section evidence-intro"><span class="kicker">EVALUATION</span><h2>{evidence.headline}</h2><p>Results reported in the project evaluation; see the original protocol for scope and limitations.</p><div class="metric-grid">{evidence.metrics.map(([value,label,scope])=><div class="metric-tile"><strong>{value}</strong><b>{label}</b><small>{scope}</small></div>)}</div></section>}
+
+{evidence.sources.length>0&&<section class="case-section"><h2>Implementation &amp; evaluation sources</h2><div class="detail-links">{[...evidence.sources,...evidence.gallery].map(([label,url])=><a href={url}>{label} ↗</a>)}</div></section>}

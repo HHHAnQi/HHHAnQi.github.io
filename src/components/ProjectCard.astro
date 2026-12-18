@@ -1,0 +1,5 @@
+---
+interface Props {title:string;image:string;variant:string}
+const {title,image,variant}=Astro.props;
+---
+<button class="project" data-open={title}><div class={'project-image '+variant}><img src={'/assets/'+image+'.webp'} alt="" loading="lazy"/></div><h3>{title}</h3><p>Case study · In preparation</p></button>

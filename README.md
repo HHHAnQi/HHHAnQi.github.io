@@ -1,5 +1,11 @@
-# anqi. — Creative Personal Space V0.6
+# anqi. — Creative Personal Space V1.0 release candidate
 
-Phase one: approved reference-led home retained, four independent static pages (Work, Research, Lab, About), shared stylesheet and optional interaction script, persistent theme, native navigation and progressive cross-document View Transitions. Home retains WebGL color field; inner pages use calm CSS gradients. All project and publication entries are explicit placeholders; Lab is functional. No backend or dependencies. GitHub Pages main/root.
+Reference-led personal portfolio, phase one. Astro static pages with selective React hydration and TypeScript interactions. Five routes: Home, Work, Research, Lab and About. Approved portrait and card artwork retained. No backend or real phase-two project/publication content.
 
-See docs/DESIGN_REFERENCE.md. V0.5 remains in Git history. Framework migration is a later stage.
+## Development
+Node 22. After lockfile is staged: npm ci, npm run dev. Checks: npm run check, npm run build, npm test, npm run test:browser (install Playwright Chromium first).
+
+## Hosting
+GitHub Pages serves main/root. Root HTML, _astro and public assets are generated release files, not editing targets. Edit src/ and public/ instead. V1.0 uses the verified CI artifact from run 50218848352. Future releases must build, validate and explicitly promote generated assets to main/root; changing source alone does not publish it.
+
+See docs/DESIGN_REFERENCE.md and docs/RELEASE_V10.md.

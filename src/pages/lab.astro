@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import NextLinks from '../components/NextLinks.astro';
+import MaterialLab from '../components/MaterialLab';
+---
+<Base title={"Creative lab — anqi."} description={"Creative lab — Anqi Hu personal portfolio"} active="lab"><PageHero eyebrow={"03 / CURIOSITY"} title={"Creative lab"} description={"An open space for experiments in motion, color and digital materials."} art="wave"/><section class="content" id="lab"><MaterialLab client:load/></section><p class="phase-note">Live visual experiment · More experiments will be added in phase two.</p><NextLinks active="lab"/></Base>

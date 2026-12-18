@@ -1,0 +1,6 @@
+---
+import {sections,type Section} from '../data/site';
+interface Props {active:Section}
+const {active}=Astro.props;
+---
+<nav class="next-links" aria-label="Explore other pages">{sections.filter(p=>p.key!==active).map(p=><a href={'/'+p.key+'.html'}>{p.title} ↗</a>)}</nav>

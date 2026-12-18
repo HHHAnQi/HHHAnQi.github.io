@@ -1,0 +1,4 @@
+import {readFile,access} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+for(const [list,folder,slugs] of [['work','projects',['kiwirag','career-planning-buddy','agentrelay','boss-ai']],['research','papers',['mird','feasibility-aware']]]){const html=await readFile('dist/'+list+'.html','utf8');for(const slug of slugs){const path='/'+folder+'/'+slug+'.html';assert.ok(html.includes(path),path);await access('dist'+path);const page=await readFile('dist'+path,'utf8');assert.match(page,/<h1[ >]/);assert.ok(page.includes('/'+list+'.html'));}}
+console.log('Six case-study routes verified');

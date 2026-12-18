@@ -1,0 +1,5 @@
+# V0.8 validation gate
+
+Initial V0.7 build and type checks succeeded in runs 50217716548 and 50217697850. New browser checks cover desktop/mobile Chromium, all routes, image decoding, horizontal overflow, theme persistence, dialogs, React controls, legacy hash redirects and reduced motion. Screenshots are captured from actual built HTML. This is not pixel-diff parity, cross-engine coverage, physical WebGL benchmarking or a Lighthouse audit. The new workflow exports verified dist and lockfile only on success. Production remains V0.6 until promotion.
+
+Runs 50218519476 and 50218514071 passed install, type check, build and static checks but failed before browser tests: ubuntu-latest selected Ubuntu 26.04, unsupported by Playwright 1.56.1. Pin runner to Ubuntu 24.04; rerun unchanged browser assertions. Export lockfile after install, independent of browser outcome. Added canonical URLs, SVG favicon, Open Graph metadata, sitemap and mobile shader resolution cap. No claim of browser/performance acceptance until measured.

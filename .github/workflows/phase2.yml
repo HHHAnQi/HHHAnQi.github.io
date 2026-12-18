@@ -1,0 +1,37 @@
+name: Verify Phase 2
+on:
+  push:
+    branches: [feat/phase2-work-research]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: phase2-static-site
+          path: dist/
+          include-hidden-files: true
+          retention-days: 14
+      - run: npm test
+      - run: node scripts/check-phase2.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase2-browser-review
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 14

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PaperMethod from '../components/PaperMethod.astro';
+import {papers,researchThemes} from '../data/portfolio';
+---
+<Base title="Research — anqi." description="Research on reliable language models and evaluation" active="research">
+<PageHero eyebrow="RESEARCH" title="Research" description="Understanding uncertainty and reliability in language models, from statistical guarantees to empirical system evaluation." art="paper"/>
+<section class="research-block" aria-labelledby="focus-title"><div class="feature-heading"><h2 id="focus-title">Research interests</h2></div><div class="research-themes">{researchThemes.map(t=><article class="theme-tile"><h3>{t.title}</h3><p>{t.summary}</p><div class="topic-tags">{t.tags.map(tag=><span>{tag}</span>)}</div></article>)}</div></section>
+<section class="research-block" aria-labelledby="pub-title"><div class="feature-heading"><h2 id="pub-title">Selected publications</h2></div><div class="publication-list">{papers.map((p,i)=><article class={'publication '+(i===0?'publication-featured':'')}><span class="kicker">{p.venue} · {p.role}</span><h2><a href={'/papers/'+p.slug+'.html'}>{p.title}</a></h2><p class="publication-authors">{p.authors.split('Anqi Hu')[0]}<strong>Anqi Hu</strong>{p.authors.split('Anqi Hu')[1]}</p><p>{p.summary}</p><PaperMethod slug={p.slug} compact={true}/><div class="detail-links"><a href={'/papers/'+p.slug+'.html'}>Research overview ↗</a><a href={p.url}>Paper ↗</a><a href={p.pdf}>PDF ↗</a></div></article>)}</div></section></Base>

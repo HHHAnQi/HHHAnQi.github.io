@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import HomeCard from '../components/HomeCard.astro';
+import {projects,papers} from '../data/portfolio';
+---
+<Base title="anqi. — Creative Personal Space" description="Anqi Hu — engineering, research and creative experiments"><section class="hero" id="home"><div class="intro"><h1>Hi, I'm<br><span class="name">Anqi Hu<span>.</span></span></h1><p class="role">AI engineer &amp; researcher.</p><p class="bio">I build reliable AI systems and study how language models make trustworthy predictions. I care about the engineering behind intelligence.</p><a class="pill" href="/work.html">Explore My Work <span aria-hidden="true">↗</span></a></div><div class="art" role="img" aria-label="Fashion-inspired fictional artistic avatar"><img src="/assets/portrait.webp" alt="" width="606" height="640" fetchpriority="high" decoding="async"></div></section><section class="cards" aria-label="Explore my space">
+<HomeCard kind="projects" href="/work.html" title="Selected Work" description="Four engineering projects, from AI infrastructure to intelligent applications." image="glass" width={240} height={240}/>
+<HomeCard kind="notes" href="/research.html" title="Research" description="Reliable language models, statistical guarantees and system evaluation." image="paper" width={240} height={240}/>
+<HomeCard kind="creative" href="/lab.html" title="Creative" accent="Lab" description="An open space for experiments, side ideas, and playful creations." image="wave" width={144} height={130}/>
+
+</section>
+<section class="home-featured" aria-label="Featured work and research">
+<div class="home-feature-panel"><div class="feature-heading"><h2>Engineering</h2><a href="/work.html">All projects →</a></div>{projects.map(p=><a class="feature-row" href={'/projects/'+p.slug+'.html'}><span><strong>{p.title}</strong><small>{p.category}</small></span><span aria-hidden="true">↗</span></a>)}</div>
+<div class="home-feature-panel"><div class="feature-heading"><h2>Publications</h2><a href="/research.html">All research →</a></div>{papers.map(p=><a class="feature-row paper-feature" href={'/papers/'+p.slug+'.html'}><span><small>{p.venue} · {p.role}</small><strong>{p.title}</strong></span><span aria-hidden="true">↗</span></a>)}</div>
+</section></Base>

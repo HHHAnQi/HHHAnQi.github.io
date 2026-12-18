@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import {projects} from '../../data/portfolio';
+import {projectEvidence} from '../../data/project-evidence';
+import ProjectExperience from '../../components/ProjectExperience.astro';
+import ProjectEvidence from '../../components/ProjectEvidence.astro';
+export function getStaticPaths(){return projects.map(project=>({params:{slug:project.slug},props:{project}}))}
+const {project}=Astro.props;
+const evidence=projectEvidence[project.slug];
+---
+<Base title={project.title+' — anqi.'} description={project.summary} active="work">
+<article class="case-study"><a class="back-home" href="/work.html">← Selected work</a><header class="case-hero"><div><span class="kicker">{project.category}</span><h1>{project.title}<span>.</span></h1><p>{project.summary}</p><div class="detail-links">{project.url&&<a href={project.url}>GitHub ↗</a>}{project.stack.map(s=><span>{s}</span>)}</div></div><img src={'/assets/'+project.image+'.webp'} alt="" width="240" height="240"/></header>
+<ProjectExperience slug={project.slug}/>
+{project.sections.map(([title,body])=><section class="case-section"><h2>{title}</h2><p>{body}</p></section>)}
+{evidence&&<ProjectEvidence evidence={evidence} slug={project.slug}/>}
+<a class="back-home" href="/work.html">← Explore other projects</a></article></Base>

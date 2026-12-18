@@ -1,0 +1,8 @@
+---
+interface Props {slug:string; compact?:boolean}
+const {slug,compact=false}=Astro.props;
+---
+<figure class:list={['method-figure',{'method-compact':compact}]} aria-label={slug==='mird'?'Miscoverage risk decomposition conceptual diagram':'Feasibility-aware calibration conceptual diagram'}>
+{slug==='mird'?<><div class="method-top">Question → Candidate answers</div><div class="method-split"><div class="method-branch failure"><strong>Sampling failure</strong><small>No admissible answer</small></div><div class="method-branch acceptable"><strong>Sampling succeeds</strong><small>Admissible answer exists</small><div class="method-next">Calibrate selection → prediction set</div></div></div><div class="method-result">Miscoverage = sampling failure + selection failure after successful sampling</div></>:<><div class="method-top">Question → Candidate answers → Risk floor</div><div class="method-split"><div class="method-branch failure"><strong>Target below risk floor</strong><small>Infeasible at this sampling budget</small></div><div class="method-branch acceptable"><strong>Feasible risk target</strong><small>Calibrate selection threshold</small><div class="method-next">Prediction set</div></div></div><div class="method-result">Coverage must account for finite sampling feasibility</div></>}
+{!compact&&<figcaption>Conceptual illustration of the published method. See the paper for formal assumptions, bounds and experimental results.</figcaption>}
+</figure>
