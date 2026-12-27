@@ -11,3 +11,14 @@ for(const route of ['/projects/agentrelay.html','/projects/kiwirag.html','/proje
  if(route.startsWith('/papers/'))await expect(page.locator('.method-figure')).toBeVisible();
  await page.locator('img:visible').evaluateAll(imgs=>Promise.all(imgs.map(async img=>{const i=img as HTMLImageElement;i.loading='eager';await i.decode()})));expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();expect(errors).toEqual([]);await page.screenshot({path:testInfo.outputPath(route.split('/').pop()!+'.png'),fullPage:true,animations:'disabled'});
 });
+
+test('dark hero and return to full navigation', async ({page}) => {
+  await page.goto('/');
+  await page.locator('#theme').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await expect(page.locator('.name')).toHaveCSS('color', await page.locator('h1').evaluate(el => getComputedStyle(el).color));
+  await page.getByRole('link',{name:/Back to top/}).click();
+  await expect(page).toHaveURL(/#top$/);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await expect(page.getByRole('navigation',{name:'Main navigation'})).toBeInViewport({ratio:1});
+});
