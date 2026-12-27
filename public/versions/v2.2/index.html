@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="robots" content="noindex" /><title>
+    Anqi Hu — AI Engineer & Researcher · V2.2 preview
+  </title>
+  <link rel="stylesheet" href="./home.css" />
+  <body id="top">
+    <svg style="position: absolute; width: 0; height: 0" aria-hidden="true">
+      <defs>
+        <symbol id="layers" viewBox="0 0 24 24">
+          <path
+            d="M1 6 12 1l11 5-11 5zM1 10l11 5 11-5v3l-11 5L1 13zm0 6 11 5 11-5v3l-11 5-11-5z"
+          />
+        </symbol>
+        <symbol id="mail" viewBox="0 0 24 24">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="m3 6 9 7 9-7" />
+        </symbol>
+        <symbol id="doc" viewBox="0 0 24 24">
+          <path d="M5 2h9l5 5v15H5zM13 2v6h6M9 12h6m-6 4h4" />
+        </symbol>
+        <symbol id="chat" viewBox="0 0 24 24">
+          <path d="M3 4h18v13H9l-5 4v-4H3z" />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="wrap">
+      <header>
+        <a class="logo" href="#top" aria-label="Anqi home"
+          >anqi<span>.</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#work">Work</a><a href="#research">Research</a
+          ><a href="#lab">Lab</a><button data-info="about">About</button
+          ><button class="outline" data-info="cv">CV ↗</button>
+        </nav>
+      </header>
+      <main id="main">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">
+              Anqi Hu &nbsp;/&nbsp; AI engineer &amp; researcher
+            </div>
+            <h1>
+              I build AI tools that people <br />can trust and
+              <em
+                >verify.<svg viewBox="0 0 210 14" aria-hidden="true">
+                  <path
+                    fill="#c085ef"
+                    d="M1 11Q48 -5 130 4T210 8Q192 14 120 8T3 14Z"
+                  /></svg
+              ></em>
+            </h1>
+            <p>
+              I work on retrieval, AI agents, and how to measure the reliability
+              of language models.
+            </p>
+            <div class="links">
+              <button data-info="email">
+                <svg class="icon"><use href="#mail" /></svg>Email ↗</button
+              ><a href="https://github.com/HHHAnQi"
+                ><svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  style="fill: currentColor; stroke: none"
+                >
+                  <path
+                    d="M12 .6a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0C18.3 4.7 19.3 5 19.3 5c.6 1.6.2 2.9.1 3.2.7.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .6"
+                  /></svg
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+          <img
+            class="portrait"
+            alt="Illustrated portrait"
+            src="../../assets/portrait.webp"
+          />
+        </div>
+        <section id="work">
+          <div class="row">
+            <h2>Selected work</h2>
+            <a class="more" href="../../work.html">All projects ↗</a>
+          </div>
+          <div class="feature">
+            <div class="demo" aria-label="Illustrative KiwiRAG interface">
+              <div class="app">
+                <b
+                  ><svg class="stack" viewBox="0 0 24 24">
+                    <use href="#layers" /></svg
+                  >KiwiRAG</b
+                >
+                <div class="screen">
+                  <div class="side">
+                    <div>
+                      <svg class="icon"><use href="#chat" /></svg>New chat
+                    </div>
+                    <div>
+                      <svg class="icon"><use href="#chat" /></svg>Chats
+                    </div>
+                    <div>
+                      <svg class="icon"><use href="#doc" /></svg>Documents
+                    </div>
+                    <div>⚙　Settings</div>
+                  </div>
+                  <div class="chat">
+                    <div class="bubble">How long are records kept?</div>
+                    <div class="reply">
+                      <svg class="stack" viewBox="0 0 24 24">
+                        <use href="#layers" />
+                      </svg>
+                      <div class="bubble">
+                        Records are kept for <mark>30 days.</mark> [1]
+                        <details open class="source">
+                          <summary>
+                            <svg class="icon"><use href="#doc" /></svg>
+                            Retention policy · § 2
+                          </summary>
+                          <p>
+                            Records are kept for <mark>30 days</mark> before
+                            permanent deletion.
+                          </p>
+                        </details>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="description">
+              <div class="eyebrow">Knowledge retrieval</div>
+              <h3>KiwiRAG</h3>
+              <p>
+                How can a reader verify an AI answer without searching the
+                entire document?
+              </p>
+              <p>KiwiRAG links each answer to the passage that supports it.</p>
+              <div class="actions">
+                <a href="../../projects/kiwirag.html"
+                  >Explore the walkthrough →</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="research">
+          <div class="row">
+            <h2>Research</h2>
+            <a class="more" href="../../research.html">All research ↗</a>
+          </div>
+          <article class="paper">
+            <svg
+              viewBox="0 0 240 150"
+              aria-hidden="true"
+              style="background: #e0ebe4"
+            >
+              <g id="orbits"></g>
+            </svg>
+            <div>
+              <div class="eyebrow">EMNLP 2026 Main · First author</div>
+              <h3>
+                MiRD: Reliable Set-Valued Prediction for Open-Ended Question
+                Answering via Miscoverage Risk Decomposition
+              </h3>
+              <p><strong>Anqi Hu</strong>, Zijun Jia, Zhiyuan Wang, Bo Fu</p>
+            </div>
+            <div class="actions">
+              <a href="../../papers/mird.html">Overview →</a
+              ><a href="https://aclanthology.org/2026.emnlp-main.1948.pdf"
+                >PDF ↗</a
+              >
+            </div>
+          </article>
+          <article class="paper">
+            <svg
+              viewBox="0 0 240 150"
+              aria-hidden="true"
+              style="background: #ece4f6"
+            >
+              <g id="contours"></g>
+            </svg>
+            <div>
+              <div class="eyebrow">arXiv 2026 · Second author</div>
+              <h3>
+                Set-Valued Prediction for Large Language Models with
+                Feasibility-Aware Coverage Guarantees
+              </h3>
+              <p>
+                Ye Li, <strong>Anqi Hu</strong>, Yuanchang Ye, Shiyan Tong,
+                Zhiyuan Wang, Bo Fu
+              </p>
+            </div>
+            <div class="actions">
+              <a href="../../papers/feasibility-aware.html">Overview →</a
+              ><a href="https://arxiv.org/pdf/2603.22966">PDF ↗</a>
+            </div>
+          </article>
+        </section>
+        <section id="lab">
+          <div class="row">
+            <h2>Creative Lab</h2>
+            <a class="more" href="../../lab.html">Open Lab ↗</a>
+          </div>
+          <div class="lab">
+            <canvas aria-hidden="true"></canvas>
+            <div class="eyebrow">01 &nbsp; / &nbsp; Interactive study</div>
+            <h3>Chromatic flow</h3>
+            <p>
+              Shift the color and watch the ribbons move. Pause to catch a shape
+              you like.
+            </p>
+            <div class="controls">
+              <label for="hue">Hue</label
+              ><input
+                id="hue"
+                type="range"
+                min="0"
+                max="360"
+                value="263"
+              /><output for="hue">263°</output><button id="play">Pause</button>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <a class="logo" href="#top">anqi<span>.</span></a>
+        <div class="links">
+          <button data-info="email">Email ↗</button
+          ><a href="https://github.com/HHHAnQi">GitHub ↗</a
+          ><button data-info="cv">CV ↗</button>
+        </div>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </div>
+    <dialog aria-labelledby="dialogTitle">
+      <form method="dialog"><button aria-label="Close">✕</button></form>
+      <h2 id="dialogTitle"></h2>
+      <p></p>
+      <a class="more" href="https://github.com/HHHAnQi">View GitHub ↗</a>
+    </dialog>
+    <script src="./home.js"></script>
+  </body>
+</html>
