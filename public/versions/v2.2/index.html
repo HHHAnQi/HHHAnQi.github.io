@@ -34,8 +34,9 @@
         >
         <nav aria-label="Main navigation">
           <a href="./work.html">Work</a><a href="./research.html">Research</a
-          ><a href="./lab.html">Lab</a><button data-info="about">About</button
+          ><button data-info="about">About</button
           ><button class="outline" data-info="cv">CV ↗</button>
+          <button id="language" lang="zh-CN">中文</button>
         </nav>
       </header>
       <main id="main">
@@ -139,9 +140,8 @@
               </p>
               <p>KiwiRAG links each answer to the passage that supports it.</p>
               <div class="actions">
-                <a href="./kiwirag.html"
-                  >Explore the walkthrough →</a
-                >
+                <a href="./kiwirag.html">Explore the walkthrough →</a
+                ><a href="https://github.com/HHHAnQi/KiwiRAG">GitHub ↗</a>
               </div>
             </div>
           </div>
@@ -199,31 +199,6 @@
             </div>
           </article>
         </section>
-        <section id="lab">
-          <div class="row">
-            <h2>Creative Lab</h2>
-            <a class="more" href="./lab.html">Open Lab ↗</a>
-          </div>
-          <div class="lab">
-            <canvas aria-hidden="true"></canvas>
-            <div class="eyebrow">01 &nbsp; / &nbsp; Interactive study</div>
-            <h3>Chromatic flow</h3>
-            <p>
-              Shift the color and watch the ribbons move. Pause to catch a shape
-              you like.
-            </p>
-            <div class="controls">
-              <label for="hue">Hue</label
-              ><input
-                id="hue"
-                type="range"
-                min="0"
-                max="360"
-                value="263"
-              /><output for="hue">263°</output><button id="play">Pause</button>
-            </div>
-          </div>
-        </section>
       </main>
       <footer>
         <a class="logo" href="#top">anqi<span>.</span></a>
@@ -241,6 +216,7 @@
       <p></p>
       <a class="more" href="https://github.com/HHHAnQi">View GitHub ↗</a>
     </dialog>
-    <script src="./shared.js"></script><script src="./home.js"></script>
+    <script src="./language.js"></script>
+    <script src="./shared.js"></script>
   </body>
 </html>

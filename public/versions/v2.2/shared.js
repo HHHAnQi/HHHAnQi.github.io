@@ -1,13 +1,4 @@
 const $ = (q) => document.querySelector(q);
-// A local HTML preview has no Astro server to resolve the inner pages.
-if (location.protocol === "file:") {
-  for (const link of document.querySelectorAll('a[href^="../../"]')) {
-    link.href = new URL(
-      link.getAttribute("href"),
-      "https://hhhanqi.github.io/versions/v2.2/",
-    ).href;
-  }
-}
 for (const a of document.querySelectorAll('a[href^="https"]')) {
   a.target = "_blank";
   a.rel = "noopener";
@@ -33,6 +24,7 @@ document.querySelectorAll("[data-info]").forEach(
       const [title, copy] = info[b.dataset.info];
       $("#dialogTitle").textContent = title;
       dialog.querySelector("p").textContent = copy;
+      translate(dialog);
       dialog.showModal();
     }),
 );

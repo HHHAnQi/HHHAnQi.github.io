@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 const preview = "/versions/v2.2/";
-for (const title of ["Work", "Research", "Lab"]) {
+for (const title of ["Work", "Research"]) {
   const slug = title.toLowerCase();
   test(
     "V2.2 " + title + " navigation and layout",
@@ -27,21 +27,11 @@ for (const title of ["Work", "Research", "Lab"]) {
           await page.evaluate(() => document.documentElement.scrollWidth),
           title + " at " + width,
         ).toBeLessThanOrEqual(width);
-        if (title === "Lab") {
-          const bounds = await page.locator(".toolbar").boundingBox();
-          const button = await page.locator("#play").boundingBox();
-          expect(button!.y).toBeGreaterThanOrEqual(bounds!.y - 1);
-          expect(button!.y + button!.height).toBeLessThanOrEqual(
-            bounds!.y + bounds!.height + 1,
-          );
-        }
       }
       const links = page.locator(
-        'main .project, main a[href="./mird.html"], main a[href="./feasibility-aware.html"]',
+        'main .project > a:first-child, main a[href="./mird.html"], main a[href="./feasibility-aware.html"]',
       );
-      await expect(links).toHaveCount(
-        title === "Work" ? 4 : title === "Research" ? 2 : 0,
-      );
+      await expect(links).toHaveCount(title === "Work" ? 4 : 2);
       for (const href of await links.evaluateAll((links) =>
         links.map((a) => (a as HTMLAnchorElement).href),
       )) {
@@ -82,22 +72,4 @@ test("V2.2 copy the correct paper or show a selectable citation", async ({
   await expect(page.locator("#citation textarea")).toHaveValue(
     /hu-etal-2026-mird/,
   );
-});
-test("V2.2 motion, color, period, fullscreen and reset", async ({ page }) => {
-  await page.goto(preview + "lab.html");
-  await page.locator("#play").click();
-  await expect(page.locator("#status")).toHaveText("Paused");
-  await page.locator("#period").fill("12");
-  await page.locator("#hue").fill("122");
-  await expect(page.locator("output")).toHaveText(["122°", "12s"]);
-  await page.locator("#expand").click();
-  await expect(page.locator("#expand")).toHaveAttribute("aria-pressed", "true");
-  await page.locator("#expand").click();
-  await expect(page.locator("#expand")).toHaveAttribute(
-    "aria-pressed",
-    "false",
-  );
-  await page.locator("#reset").click();
-  await expect(page.locator("output")).toHaveText(["263°", "8s"]);
-  await expect(page.locator("#status")).toHaveText("Live experiment");
 });

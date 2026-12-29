@@ -154,7 +154,7 @@ if (scene) {
       );
     const [day, time, type, note] = schedule[selected];
     return panel(
-      `<h3>${type} interview</h3>${day} · ${time}<p class="box">${note}</p>${action("Back to schedule")}`,
+      `<h3>${type} interview</h3><span>${day}</span> · ${time}<p class="box">${note}</p>${action("Back to schedule")}`,
       "<h3>Human review</h3>Check the notes against the original application before making a decision.",
     );
   }
@@ -165,6 +165,7 @@ if (scene) {
   function show(step, focus = false) {
     controls.forEach((b, i) => b.setAttribute("aria-pressed", i === step));
     scene.innerHTML = '<div class="rail">' + menu + "</div>" + content(step);
+    translate(scene);
     scene.querySelectorAll(".slot").forEach(
       (b, i) =>
         (b.onclick = () => {

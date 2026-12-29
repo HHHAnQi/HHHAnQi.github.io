@@ -16,9 +16,10 @@
         >
         <nav aria-label="Main navigation">
           <a aria-current="page" href="./work.html">Work</a
-          ><a href="./research.html">Research</a><a href="./lab.html">Lab</a
+          ><a href="./research.html">Research</a
           ><button data-info="about">About</button
           ><button class="outline" data-info="cv">CV ↗</button>
+          <button id="language" lang="zh-CN">中文</button>
         </nav>
       </header>
       <main id="main">
@@ -34,23 +35,40 @@
           <img src="./art/work.webp" alt="" />
         </div>
         <section class="projects" aria-label="Projects">
-          <a class="project" href="./kiwirag.html"
-            ><img width="512" height="285" src="art/kiwirag.webp" alt="" />
-            <h2>KiwiRAG<span aria-hidden="true">↗</span></h2>
-            <p>Verify an answer against the original passage.</p></a
-          ><a class="project" href="./agentrelay.html"
-            ><img width="512" height="285" src="art/agentrelay.webp" alt="" />
-            <h2>AgentRelay<span aria-hidden="true">↗</span></h2>
-            <p>Follow a task across multiple AI agents.</p></a
-          ><a class="project" href="./career-planning-buddy.html"
-            ><img width="512" height="285" src="art/career.webp" alt="" />
-            <h2>Career Planning Buddy<span aria-hidden="true">↗</span></h2>
-            <p>Turn interview feedback into a practice plan.</p></a
-          ><a class="project" href="./boss-ai.html"
-            ><img width="512" height="285" src="art/boss.webp" alt="" />
-            <h2>Boss-AI<span aria-hidden="true">↗</span></h2>
-            <p>Review candidates with evidence at hand.</p></a
-          >
+          <article class="project">
+            <a href="./kiwirag.html"
+              ><img width="512" height="285" src="art/kiwirag.webp" alt="" />
+              <h2>KiwiRAG<span aria-hidden="true">↗</span></h2>
+              <p>Verify an answer against the original passage.</p></a
+            ><a class="more" href="https://github.com/HHHAnQi/KiwiRAG"
+              >GitHub ↗</a
+            >
+          </article>
+          <article class="project">
+            <a href="./agentrelay.html"
+              ><img width="512" height="285" src="art/agentrelay.webp" alt="" />
+              <h2>AgentRelay<span aria-hidden="true">↗</span></h2>
+              <p>Follow a task across multiple AI agents.</p></a
+            >
+          </article>
+          <article class="project">
+            <a href="./career-planning-buddy.html"
+              ><img width="512" height="285" src="art/career.webp" alt="" />
+              <h2>Career Planning Buddy<span aria-hidden="true">↗</span></h2>
+              <p>Turn interview feedback into a practice plan.</p></a
+            ><a
+              class="more"
+              href="https://github.com/HHHAnQi/career-planning-buddy"
+              >GitHub ↗</a
+            >
+          </article>
+          <article class="project">
+            <a href="./boss-ai.html"
+              ><img width="512" height="285" src="art/boss.webp" alt="" />
+              <h2>Boss-AI<span aria-hidden="true">↗</span></h2>
+              <p>Review candidates with evidence at hand.</p></a
+            >
+          </article>
         </section>
       </main>
       <footer>
@@ -69,6 +87,7 @@
       <p></p>
       <a class="more" href="https://github.com/HHHAnQi">View GitHub ↗</a>
     </dialog>
+    <script src="./language.js"></script>
     <script src="./shared.js"></script>
   </body>
 </html>

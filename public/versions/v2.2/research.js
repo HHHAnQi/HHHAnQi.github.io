@@ -27,8 +27,12 @@ for (const button of document.querySelectorAll("[data-cite]")) {
     try {
       await navigator.clipboard.writeText(text);
       button.textContent = "Copied ✓";
+      translate(button);
       clearTimeout(timer);
-      timer = setTimeout(() => (button.textContent = "Copy BibTeX"), 2000);
+      timer = setTimeout(() => {
+        button.textContent = "Copy BibTeX";
+        translate(button);
+      }, 2000);
     } catch {
       const field = $("#citation textarea");
       field.value = text;
