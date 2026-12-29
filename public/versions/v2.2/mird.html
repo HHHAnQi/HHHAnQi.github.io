@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="robots" content="noindex" /><title>
+    MiRD: Reliable Set-Valued Prediction for Open-Ended Question Answering via
+    Miscoverage Risk Decomposition — Anqi Hu · V2.2 preview
+  </title>
+  <link rel="stylesheet" href="./home.css" />
+  <link rel="stylesheet" href="./inner.css" />
+  <link rel="stylesheet" href="./detail.css" />
+  <body id="top" class="mird study">
+    <div class="wrap">
+      <header>
+        <a class="logo" href="./index.html" aria-label="Anqi home"
+          >anqi<span>.</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="./work.html">Work</a
+          ><a aria-current="page" href="./research.html">Research</a
+          ><a href="./lab.html">Lab</a><button data-info="about">About</button
+          ><button class="outline" data-info="cv">CV ↗</button>
+        </nav>
+      </header>
+      <main id="main">
+        <a class="back" href="./research.html">← &nbsp;All research</a>
+        <div class="heading">
+          <div>
+            <div class="eyebrow">EMNLP 2026 Main · First author</div>
+            <h1>
+              MiRD: Reliable Set-Valued Prediction for Open-Ended Question
+              Answering via <span>Miscoverage</span> Risk Decomposition
+            </h1>
+          </div>
+          <svg id="wave" aria-hidden="true" viewBox="0 0 300 210"></svg>
+        </div>
+        <p class="authors"><b>Anqi Hu</b>, Zijun Jia, Zhiyuan Wang, Bo Fu</p>
+        <div class="resources">
+          <a
+            class="outline"
+            href="https://aclanthology.org/2026.emnlp-main.1948.pdf"
+            >Read PDF ↗</a
+          ><button class="outline" data-cite="mird">Copy BibTeX</button
+          ><a class="more" href="https://aclanthology.org/2026.emnlp-main.1948/"
+            >ACL Anthology ↗</a
+          >
+        </div>
+        <div class="band">
+          <h2>Research question</h2>
+          <p class="question">Where can a reliable answer get lost?</p>
+        </div>
+        <div class="band">
+          <div class="row">
+            <h2>Method</h2>
+            <small class="eyebrow">Conceptual illustration</small>
+          </div>
+          <div class="cases">
+            <div>
+              <b>Sampling failure</b
+              ><svg aria-hidden="true" viewBox="0 0 240 95">
+                <circle cx="35" cy="65" r="10" />
+                <circle cx="55" cy="24" r="10" />
+                <circle cx="115" cy="64" r="10" />
+                <circle cx="150" cy="18" r="10" />
+                <circle cx="200" cy="48" r="10" /></svg
+              >No admissible answer is sampled.
+            </div>
+            <div>
+              <b>Selection failure</b
+              ><svg aria-hidden="true" viewBox="0 0 240 95">
+                <circle cx="55" cy="48" r="10" />
+                <circle cx="118" cy="43" r="10" />
+                <circle cx="211" cy="41" r="10" />
+                <ellipse
+                  cx="87"
+                  cy="45"
+                  rx="72"
+                  ry="36"
+                  fill="none"
+                  stroke-dasharray="5 5"
+                /></svg
+              >An admissible answer is sampled but left out.
+            </div>
+          </div>
+          <p class="formula">
+            Miscoverage = sampling failure + selection failure after successful
+            sampling
+          </p>
+        </div>
+        <div class="band">
+          <div class="takeaways">
+            <div>
+              <h3>Key idea</h3>
+              <p>
+                Separate the risk of missing a good candidate from the risk of
+                excluding it.
+              </p>
+            </div>
+            <div>
+              <h3>Evaluation</h3>
+              <p>Three open-ended QA datasets and eight models.</p>
+            </div>
+          </div>
+        </div>
+        <dialog id="citation" aria-labelledby="citeTitle">
+          <form method="dialog"><button aria-label="Close">✕</button></form>
+          <h2 id="citeTitle">Copy BibTeX</h2>
+          <textarea aria-label="BibTeX" rows="12" readonly></textarea>
+        </dialog>
+      </main>
+      <footer>
+        <a class="logo" href="./index.html">anqi<span>.</span></a>
+        <div class="links">
+          <button data-info="email">Email ↗</button
+          ><a href="https://github.com/HHHAnQi">GitHub ↗</a
+          ><button data-info="cv">CV ↗</button>
+        </div>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </div>
+    <dialog aria-labelledby="dialogTitle">
+      <form method="dialog"><button aria-label="Close">✕</button></form>
+      <h2 id="dialogTitle"></h2>
+      <p></p>
+      <a class="more" href="https://github.com/HHHAnQi">View GitHub ↗</a>
+    </dialog>
+    <script src="./shared.js"></script>
+    <script src="./research.js"></script>
+    <script src="./detail.js"></script>
+  </body>
+</html>

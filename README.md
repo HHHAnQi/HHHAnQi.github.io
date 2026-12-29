@@ -23,7 +23,7 @@
 
 ## 本地对照
 
-切换到 `preview/v2.2` 后可直接用浏览器打开 `public/versions/v2.2/index.html`。保留目录结构以载入样式、脚本和原有插画。直接打开文件时，详情链接指向线上站点。
+切换到 `preview/v2.2` 后可直接用浏览器打开 `public/versions/v2.2/index.html`。保留目录结构以载入样式、脚本和原有插画。六个详情页也支持离线打开。
 
 也可以用 Node 22 构建完整站点并对照两个版本。
 
@@ -40,7 +40,7 @@ npm run preview -- --host 127.0.0.1 --port 4321
 
 - V2.2 的 [HTML](public/versions/v2.2/index.html)、[CSS](public/versions/v2.2/home.css) 和 [交互脚本](public/versions/v2.2/home.js) 独立维护。Astro 构建时会原样复制到 `dist/versions/v2.2/`。
 - 新版使用 KiwiRAG 示例展示引用追溯。问答和保留期限是演示数据。两篇论文沿用 V2.1 的资料。Creative Lab 支持调色、暂停和减少动态效果。
-- About 为简短介绍。Email 与 CV 保留提示，未添加私人信息。首页和三个栏目页使用浅色 V2.2 设计。四个项目详情与两篇论文详情沿用 V2.1。
+- About 为简短介绍。Email 与 CV 保留提示，未添加私人信息。首页、三个栏目页、四个项目和两篇论文的详情页使用浅色 V2.2 设计。项目演示仅使用示例数据，MiRD 并列展示两类失败场景。
 - [首页回归测试](tests/home-v22.spec.ts)和[内页测试](tests/inner-v22.spec.ts) 与原测试一起执行。后续迭代可继续提交到预览分支并创建新标签，保留已发布的标签。此分支不会自动替换 GitHub Pages 的首页。
 
 ## 早期版本说明

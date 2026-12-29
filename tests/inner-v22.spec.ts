@@ -36,7 +36,9 @@ for (const title of ["Work", "Research", "Lab"]) {
           );
         }
       }
-      const links = page.locator('main a[href^="../../"]');
+      const links = page.locator(
+        'main .project, main a[href="./mird.html"], main a[href="./feasibility-aware.html"]',
+      );
       await expect(links).toHaveCount(
         title === "Work" ? 4 : title === "Research" ? 2 : 0,
       );

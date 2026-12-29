@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="robots" content="noindex" /><title>
+    AgentRelay — Anqi Hu · V2.2 preview
+  </title>
+  <link rel="stylesheet" href="./home.css" />
+  <link rel="stylesheet" href="./inner.css" />
+  <link rel="stylesheet" href="./detail.css" />
+  <body id="top" class="agentrelay build">
+    <div class="wrap">
+      <header>
+        <a class="logo" href="./index.html" aria-label="Anqi home"
+          >anqi<span>.</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a aria-current="page" href="./work.html">Work</a
+          ><a href="./research.html">Research</a><a href="./lab.html">Lab</a
+          ><button data-info="about">About</button
+          ><button class="outline" data-info="cv">CV ↗</button>
+        </nav>
+      </header>
+      <main id="main">
+        <a class="back" href="./work.html">← &nbsp;All work</a>
+        <div class="intro">
+          <div>
+            <div class="eyebrow">Agent infrastructure</div>
+            <h1>Agent<em>Relay</em></h1>
+            <p>
+              Follow a research task from the first instruction to a reviewed
+              memo.
+            </p>
+          </div>
+          <img src="art/agentrelay-hero.svg" alt="" />
+        </div>
+        <div class="row">
+          <h2>Product walkthrough</h2>
+          <small>Illustrative demo</small>
+        </div>
+        <div class="stage">
+          <div class="window">
+            <strong class="brand"
+              ><img src="art/agentrelay-hero.svg" alt="" />AgentRelay</strong
+            >
+            <div id="scene" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="steps" role="group" aria-label="Walkthrough steps">
+          <button aria-pressed="false" aria-controls="scene">
+            <span>01</span> Define task</button
+          ><button aria-pressed="false" aria-controls="scene">
+            <span>02</span> Delegate</button
+          ><button aria-pressed="true" aria-controls="scene">
+            <span>03</span> Review delivery
+          </button>
+        </div>
+        <div class="band">
+          <h2>Engineering notes</h2>
+          <div class="takeaways">
+            <div>
+              <h3>Orchestration</h3>
+              <p>
+                Track dependencies across agents. Each handoff carries the
+                brief, evidence and current task state.
+              </p>
+            </div>
+            <div>
+              <h3>Verification</h3>
+              <p>
+                Check the memo against the original brief and send gaps back for
+                revision.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer>
+        <a class="logo" href="./index.html">anqi<span>.</span></a>
+        <div class="links">
+          <button data-info="email">Email ↗</button
+          ><a href="https://github.com/HHHAnQi">GitHub ↗</a
+          ><button data-info="cv">CV ↗</button>
+        </div>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </div>
+    <dialog aria-labelledby="dialogTitle">
+      <form method="dialog"><button aria-label="Close">✕</button></form>
+      <h2 id="dialogTitle"></h2>
+      <p></p>
+      <a class="more" href="https://github.com/HHHAnQi">View GitHub ↗</a>
+    </dialog>
+    <script src="./shared.js"></script>
+    <script src="./detail.js"></script>
+  </body>
+</html>

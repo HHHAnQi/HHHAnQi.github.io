@@ -32,7 +32,7 @@ test("V2.2 preview stays separate from the original homepage", async ({
   await expect(page.locator("details p")).toBeVisible();
   await expect(page.locator("#research article")).toHaveCount(2);
   for (const url of await page
-    .locator('a[href^="../../"]')
+    .locator('main a[href$=".html"]')
     .evaluateAll((links) => links.map((l) => (l as HTMLAnchorElement).href))) {
     expect((await page.request.get(url)).ok(), url).toBeTruthy();
   }
