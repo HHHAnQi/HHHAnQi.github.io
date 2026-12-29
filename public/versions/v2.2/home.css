@@ -486,7 +486,7 @@ dialog form {
     gap: 0;
     font-size: 14px;
   }
-  .outline {
+  nav .outline {
     position: absolute;
     top: 20px;
     right: 5.5%;

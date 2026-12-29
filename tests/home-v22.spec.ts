@@ -47,7 +47,7 @@ test("V2.2 controls and reduced motion", async ({ page }) => {
   await page.getByRole("link", { name: "Lab", exact: true }).click();
   await expect(page.locator("canvas")).toBeInViewport();
   await page.locator("#hue").fill("90");
-  await expect(page.locator("output")).toHaveText("90°");
+  await expect(page.locator("output[for=hue]")).toHaveText("90°");
   await page.getByRole("button", { name: "Play" }).click();
   await page.getByRole("button", { name: "Pause" }).click();
   await page.getByRole("link", { name: /Back to top/ }).click();
