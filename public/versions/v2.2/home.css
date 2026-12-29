@@ -461,9 +461,6 @@ dialog form {
     margin: 18px 0 22px;
     text-wrap: balance;
   }
-  h1 br {
-    display: none;
-  }
   .feature,
   .paper {
     display: flex;
@@ -582,11 +579,36 @@ html:lang(zh)
 html:lang(zh) :is(h1, h3, .question, .formula, .research-page .intro p) {
   font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
 }
-html:lang(zh) .hero h1 {
-  font-size: min(4.5vw, 68px);
+.hero h1 {
+  font-size: min(7.9vw, 118px);
+  margin: 0.24em 0 0.4em;
 }
-html:lang(zh) .hero em {
-  white-space: nowrap;
+.hero h1 em {
+  display: inline-block;
+  font-family: var(--serif);
+  letter-spacing: -0.05em;
+}
+.hero h1 em svg {
+  width: 103%;
+  bottom: -0.075em;
+}
+html:lang(zh) .hero h1 {
+  font-size: min(6.2vw, 93px);
+  font-feature-settings: "halt";
+}
+html:lang(zh) .hero h1 em {
+  font-size: 1.12em;
+  line-height: 1.12;
+  vertical-align: -0.06em;
+}
+.hero > div > p {
+  max-width: min(91%, 48ch);
+  font-size: 1.08em;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+html:lang(zh) .hero > div > p {
+  max-width: min(91%, 24em);
 }
 html:lang(zh) .heading h1 {
   font-size: min(3.7vw, 56px);
@@ -613,8 +635,17 @@ html:lang(zh) .window h3 {
   font-size: 0.9em;
 }
 @media (max-width: 700px) {
+  .hero h1 {
+    font-size: min(14vw, 82px);
+    margin: 18px 0 24px;
+  }
   html:lang(zh) .hero h1 {
-    font-size: 7.35vw;
+    font-size: min(10.8vw, 64px);
+  }
+  .hero > div > p,
+  html:lang(zh) .hero > div > p {
+    max-width: 100%;
+    font-size: 1em;
   }
   html:lang(zh) .heading h1 {
     font-size: 6.7vw;
@@ -623,12 +654,9 @@ html:lang(zh) .window h3 {
     gap: 1em;
   }
 }
-html:lang(zh) .hero h1 br {
-  display: inline;
-}
 html:lang(zh) :is(.heading h1, .paper h3, .question, .cases > div, .intro p) {
   text-wrap: balance;
 }
-html:lang(zh) :is(.hero h1, .heading h1, .work-page h1) {
+html:lang(zh) :is(.heading h1, .work-page h1) {
   word-spacing: -0.18em;
 }

@@ -8,7 +8,7 @@ test("V2.2 preview stays separate from the original homepage", async ({
   await page.goto("/versions/v2.2/index.html");
   await expect(page).toHaveTitle(/V2.2 preview/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "trust and verify",
+    "Hi, I’m Anqi",
   );
   await expect(page.getByRole("heading", { level: 2 })).toHaveText([
     "Selected work",
@@ -46,6 +46,7 @@ test("V2.2 language switch and navigation", async ({ page }) => {
   await expect(page.locator('[href*="lab.html"], #lab')).toHaveCount(0);
   await page.locator("#language").click();
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+  await expect(page.locator("h1")).toHaveText("你好，我是 Anqi");
   await page.getByRole("link", { name: "项目", exact: true }).click();
   await expect(page.locator("nav [aria-current]")).toHaveText("项目");
   await expect(page.locator(".project .more")).toHaveCount(2);

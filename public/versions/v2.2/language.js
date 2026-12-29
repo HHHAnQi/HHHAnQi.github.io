@@ -9,12 +9,10 @@ const chinese = {
   "View GitHub ↗": "查看 GitHub ↗",
   "← All work": "← 全部项目",
   "← All research": "← 全部研究",
-  "Anqi Hu / AI engineer & researcher": "Anqi Hu / AI 工程师与研究者",
-  "I build AI tools that people": "我开发 AI 工具，",
-  "can trust and": "让答案可信、",
-  "verify.": "可验证。",
-  "I work on retrieval, AI agents, and how to measure the reliability of language models.":
-    "我关注信息检索、AI 智能体，以及如何评估语言模型的可靠性。",
+  "AI engineer & researcher": "AI 工程师与研究者",
+  "Hi, I’m": "你好，我是",
+  "I build search tools and AI agents. My research explores when we can trust a language model’s answers.":
+    "我开发检索工具和 AI 智能体，也研究如何判断语言模型的回答是否可靠。",
   "Selected work": "精选项目",
   "All projects ↗": "全部项目 ↗",
   "Knowledge retrieval": "知识检索",
