@@ -11,6 +11,17 @@
 | --- | --- |
 | ![V2.1 desktop](docs/versions/v2.1-desktop.png) | ![V2.2 desktop](docs/versions/v2.2-desktop.png) |
 
+## V2.2 项目详情
+
+在本地预览的 `/versions/v2.2/` 下打开下表中的文件，使用 `?lang=zh` 或 `?lang=en` 指定语言。图集支持方向键切换，点击截图或图表可放大，Esc 关闭。后三项的技术架构可按需展开。
+
+| 项目 | 页面主图 |
+|---|---|
+| [KiwiRAG](public/versions/v2.2/kiwirag.html) | 技术架构、产品分层 |
+| [AgentRelay](public/versions/v2.2/agentrelay.html) | 产品架构、任务交接与返工泳道图 |
+| [Career Planning Buddy](public/versions/v2.2/career-planning-buddy.html) | 用户旅程、产品架构 |
+| [Boss-AI](public/versions/v2.2/boss-ai.html) | 业务审批泳道图、产品架构 |
+
 ## V2.2 内页
 
 [第一版首页快照](https://github.com/HHHAnQi/HHHAnQi.github.io/tree/v2.2.0-preview.1) 仍可单独访问。当前预览支持中文和英文，使用 ?lang=zh 或 ?lang=en 分享指定语言。
@@ -39,7 +50,7 @@ npm run preview -- --host 127.0.0.1 --port 4321
 
 - V2.2 的 [HTML](public/versions/v2.2/index.html)、[CSS](public/versions/v2.2/home.css) 和 [交互脚本](public/versions/v2.2/shared.js) 独立维护。Astro 构建时会原样复制到 `dist/versions/v2.2/`。
 - 新版使用 KiwiRAG 示例展示引用追溯。问答和保留期限是演示数据。两篇论文沿用 V2.1 的资料。公开项目提供 GitHub 和 README 入口。
-- About 为简短介绍。Email 与 CV 保留提示，未添加私人信息。首页、两个栏目页、四个项目和两篇论文的详情页使用浅色 V2.2 设计。项目演示仅使用示例数据，MiRD 并列展示两类失败场景。
+- About 为简短介绍。Email 与 CV 保留提示，未添加私人信息。首页、两个栏目页、四个项目和两篇论文的详情页使用浅色 V2.2 设计。项目详情页使用项目实拍，Boss-AI 使用沙箱示例，AgentRelay 的执行器为模拟接入。MiRD 并列展示两类失败场景。
 - [首页回归测试](tests/home-v22.spec.ts)和[内页测试](tests/inner-v22.spec.ts) 与原测试一起执行。后续迭代可继续提交到预览分支并创建新标签，保留已发布的标签。此分支不会自动替换 GitHub Pages 的首页。
 
 ## 早期版本说明

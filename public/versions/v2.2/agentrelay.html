@@ -1,100 +1,271 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><meta name="robots" content="noindex" /><title>
-    AgentRelay — Anqi Hu · V2.2 preview
-  </title>
-  <link rel="stylesheet" href="./home.css" />
-  <link rel="stylesheet" href="./inner.css" />
-  <link rel="stylesheet" href="./detail.css" />
-  <body id="top" class="agentrelay build">
-    <div class="wrap">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>AgentRelay — Anqi Hu · V2.2 preview</title>
+    <link rel="stylesheet" href="./project.css" />
+  </head>
+  <body id="top" class="agentrelay" style="--ink: #6743a1; --wash: #ece6f9">
+    <main>
       <header>
-        <a class="logo" href="./index.html" aria-label="Anqi home"
-          >anqi<span>.</span></a
-        >
-        <nav aria-label="Main navigation">
-          <a aria-current="page" href="./work.html">Work</a
-          ><a href="./research.html">Research</a
-          ><button data-info="about">About</button
-          ><button class="outline" data-info="cv">CV ↗</button>
-          <button id="language" lang="zh-CN">中文</button>
+        <a class="logo" href="./index.html">anqi<i>.</i></a>
+        <nav>
+          <a href="./work.html" data-zh="全部项目">All work</a
+          ><a href="#overview" data-zh="产品界面">Screens</a
+          ><a href="#product" data-zh="产品架构">Product architecture</a
+          ><a href="#flow" data-zh="业务泳道图">Workflow swimlanes</a
+          ><a href="#release" data-zh="验证与边界">Validation</a
+          ><button class="lang" id="language" lang="zh-CN">中文</button>
         </nav>
       </header>
-      <main id="main">
-        <a class="back" href="./work.html">← &nbsp;All work</a>
+      <div class="hero">
+        <div>
+          <small data-zh="本地 AI 协作工作台 / 内部 MVP"
+            >Local AI workspace / Internal MVP</small
+          >
+          <h1>Agent<em>Relay</em></h1>
+          <h2 data-zh="多个 AI 工具，共用一份任务记录">
+            One task history across AI tools
+          </h2>
+          <p
+            data-zh="AgentRelay 把开发和科研任务中的规划、执行、检查与返工集中到本地工作台。切换工具时，用户可以直接看到谁接手了任务、用了哪些材料、交付了什么。"
+          >
+            AgentRelay brings planning, execution, checks and revisions into a
+            local workspace for developers and researchers. Each handoff records
+            who took over, which files they used and what they delivered.
+          </p>
+        </div>
+        <img src="art/agentrelay-hero.svg" alt="" />
+      </div>
+      <section id="overview">
         <div class="intro">
-          <div>
-            <div class="eyebrow">Agent infrastructure</div>
-            <h1>Agent<em>Relay</em></h1>
-            <p>
-              Follow a research task from the first instruction to a reviewed
-              memo.
-            </p>
-          </div>
-          <img src="art/agentrelay-hero.svg" alt="" />
+          <h2 data-zh="一处查看每次交接和返工">
+            A record of every handoff and revision
+          </h2>
+          <p
+            data-zh="工作台按时间排列成员调用、文件检查与审查意见。选中一次调用，就能对照右侧记录核实它使用的材料与产物。"
+          >
+            The timeline connects tool calls to file checks and review
+            decisions. Select a call to inspect its inputs and outputs in the
+            evidence panel.
+          </p>
         </div>
-        <div class="row">
-          <h2>Product walkthrough</h2>
-          <small>Illustrative demo</small>
-        </div>
-        <div class="stage">
-          <div class="window">
-            <strong class="brand"
-              ><img src="art/agentrelay-hero.svg" alt="" />AgentRelay</strong
-            >
-            <div id="scene" aria-live="polite"></div>
-          </div>
-        </div>
-        <div class="steps" role="group" aria-label="Walkthrough steps">
-          <button aria-pressed="false" aria-controls="scene">
-            <span>01</span> Define task</button
-          ><button aria-pressed="false" aria-controls="scene">
-            <span>02</span> Delegate</button
-          ><button aria-pressed="true" aria-controls="scene">
-            <span>03</span> Review delivery
+        <div class="tabs">
+          <button
+            data-image="art/flow.png"
+            data-caption="A simulated executor submits a revision in an isolated test. The backend records the checks."
+            aria-pressed="true"
+            data-zh-caption="隔离测试环境中，模拟执行者提交修订，后端保留检查记录。"
+            data-zh="协作流程"
+          >
+            Workflow</button
+          ><button
+            data-image="art/resume.png"
+            data-caption="Confirm revised instructions and recipients before resuming."
+            aria-pressed="false"
+            data-zh-caption="暂停后，恢复任务前核对新的指令与接收成员。"
+            data-zh="恢复核对"
+          >
+            Resume</button
+          ><button
+            data-image="art/usage.png"
+            data-caption="Inspect per-member budgets and calls using test data."
+            aria-pressed="false"
+            data-zh-caption="按成员核对预算和调用记录。截图为测试数据。"
+            data-zh="调用用量"
+          >
+            Usage
           </button>
         </div>
-        <div class="band">
-          <h2>Engineering notes</h2>
-          <div class="takeaways">
+        <div class="display">
+          <img
+            class="zoom"
+            alt="Workflow"
+            src="art/flow.png"
+            data-zh-alt="协作流程"
+          />
+        </div>
+        <aside>
+          <span
+            id="caption"
+            aria-live="polite"
+            data-zh="隔离测试环境中，模拟执行者提交修订，后端保留检查记录。"
+            >A simulated executor submits a revision in an isolated test. The
+            backend records the checks.</span
+          ><button class="expand" data-zh="放大查看 ↗">Enlarge ↗</button>
+        </aside>
+      </section>
+      <section class="figurepart" id="product">
+        <div class="intro">
+          <div>
+            <small data-zh="01　/　产品架构">01　/　Product architecture</small>
+            <h2 data-zh="工作台如何协调多个工具">
+              How one workspace coordinates multiple tools
+            </h2>
+          </div>
+          <p
+            data-zh="用户只需在工作台确认任务目标、成员和权限。编排层负责交接材料，执行记录把产物、审查意见与本次任务关联起来。"
+          >
+            Users confirm a goal, participants and permissions in the workspace.
+            The coordination layer passes context between tools and links the
+            resulting files and reviews to one task.
+          </p>
+        </div>
+        <img
+          class="map zoom"
+          src="diagrams/agentrelay-product-en.svg"
+          alt="How one workspace coordinates multiple tools"
+          data-zh-alt="工作台如何协调多个工具"
+        />
+        <aside>
+          <span
+            data-zh="Codex CLI 已用于规划和审查，WorkBuddy 执行端为协议模拟。"
+            >Codex CLI handles planning and review. The WorkBuddy executor is
+            simulated.</span
+          ><button class="expand" data-zh="放大查看 ↗">Enlarge ↗</button>
+        </aside>
+      </section>
+      <section class="figurepart" id="flow">
+        <div class="intro">
+          <div>
+            <small data-zh="02　/　业务泳道图">02　/　Workflow swimlanes</small>
+            <h2 data-zh="一次交付如何通过审查">
+              How work moves through review
+            </h2>
+          </div>
+          <p
+            data-zh="以需要终审的开发任务为例，执行者提交文件后，系统先执行指定检查，再把结果交给审查者。审查者可以退回修改，最终验收由用户完成。"
+          >
+            In a development task with mandatory review, submitted files go
+            through configured checks. The reviewer can request a revision, and
+            the user makes the final acceptance decision.
+          </p>
+        </div>
+        <img
+          class="map zoom"
+          src="diagrams/agentrelay-flow-en.svg"
+          alt="How work moves through review"
+          data-zh-alt="一次交付如何通过审查"
+        />
+        <aside>
+          <span data-zh="此图展示要求终审的协作方式，具体分工可按任务配置。"
+            >This example requires final review. Roles can vary by task.</span
+          ><button class="expand" data-zh="放大查看 ↗">Enlarge ↗</button>
+        </aside>
+      </section>
+      <section class="fold">
+        <details>
+          <summary data-zh="查看技术架构　 /　AgentRelay">
+            Explore technical architecture　 /　AgentRelay
+          </summary>
+          <div class="intro">
             <div>
-              <h3>Orchestration</h3>
-              <p>
-                Track dependencies across agents. Each handoff carries the
-                brief, evidence and current task state.
-              </p>
+              <small data-zh="系统架构">System architecture</small>
+              <h2 data-zh="本地守护进程与工具适配">
+                Local daemon and tool adapters
+              </h2>
             </div>
-            <div>
-              <h3>Verification</h3>
-              <p>
-                Check the memo against the original brief and send gaps back for
-                revision.
-              </p>
-            </div>
+            <p
+              data-zh="Web 和 CLI 共用本地服务。调度器把一次任务的材料、执行记录与检查结果关联起来，适配层隔离不同工具的调用方式。"
+            >
+              A local service handles both the web UI and CLI. Orchestration
+              links files, calls and checks to one run. Adapters isolate
+              tool-specific behavior.
+            </p>
+          </div>
+          <img
+            class="map zoom"
+            alt="Local daemon and tool adapters"
+            src="art/agentrelay-en.svg"
+            data-zh-alt="本地守护进程与工具适配"
+          />
+          <aside>
+            <span data-zh="实线表示主路径，虚线表示辅助、反馈或可选路径。"
+              >Solid lines show primary paths. Dashed lines show supporting,
+              return or optional paths.</span
+            ><button class="expand" data-zh="放大查看 ↗">Enlarge ↗</button>
+          </aside>
+        </details>
+      </section>
+      <section id="design">
+        <small data-zh="关键设计决策">Design decisions</small>
+        <div class="columns">
+          <div>
+            <h3 data-zh="授权跟随任务版本">Scope approval to the task</h3>
+            <p
+              data-zh="启动前预览参与成员、可用材料和调用上限。用户暂停任务并修改目标后，工作台会检查指令版本和授权范围，旧目标的许可不能直接用于新任务。"
+            >
+              Preview participants, available files and call limits before
+              starting. If the user pauses and changes the goal, the workspace
+              checks the new revision and scope before resuming. Earlier
+              approvals cannot authorize a different goal.
+            </p>
+          </div>
+          <div>
+            <h3 data-zh="交付必须有检查记录">Review the actual deliverable</h3>
+            <p
+              data-zh="检查失败时，审查意见与产物留在同一条任务记录里，执行者据此返工。服务端给出交付结论后，用户才能验收文件。"
+            >
+              When a check fails, the review and the artifact stay together so
+              the executor can revise the work. Users can accept files only
+              after the service records a delivery decision.
+            </p>
           </div>
         </div>
-      </main>
-      <footer>
-        <a class="logo" href="./index.html">anqi<span>.</span></a>
-        <div class="links">
-          <button data-info="email">Email ↗</button
-          ><a href="https://github.com/HHHAnQi">GitHub ↗</a
-          ><button data-info="cv">CV ↗</button>
+      </section>
+      <section id="release">
+        <div class="intro">
+          <div>
+            <small data-zh="验证与边界">Validation &amp; limits</small>
+            <h2 data-zh="协作策略按任务选择">Choosing a workflow by task</h2>
+          </div>
+          <p
+            data-zh="科研复算中，单次 Codex 最快，按需复核输入量最低。开发任务补测又暴露出原有测试遗漏的异常输入。因此，现阶段保留多种协作方式，用户可按验证需求选择。"
+          >
+            A solo Codex run was fastest on the research task. On-demand review
+            used the fewest input tokens. An extra coding check exposed an input
+            the original tests missed. The workspace keeps multiple workflows
+            available.
+          </p>
         </div>
-        <a href="#top">Back to top ↑</a>
+        <div class="evidence">
+          <b data-zh="接入状态">Integration status</b
+          ><span
+            data-zh="Codex CLI 已跑通规划和审查。WorkBuddy 执行端仍使用协议模拟。"
+            >Codex CLI handled planning and review. The WorkBuddy executor
+            remains simulated.</span
+          ><b data-zh="验证范围">Trial scope</b
+          ><span
+            data-zh="科研与开发两项任务各比较三条路径，每组一次。尚未测量实际节省的人工时间。"
+            >Three paths were tested once each on two tasks. Human time savings
+            remain unmeasured.</span
+          >
+        </div>
+        <aside
+          data-zh="项目资料　loop.py / WP12.5 Workspace acceptance / WP13.5 trials"
+        >
+          Project records　loop.py / WP12.5 Workspace acceptance / WP13.5 trials
+        </aside>
+      </section>
+      <footer>
+        <a class="top" href="#top" data-zh="返回顶部 ↑">Back to top ↑</a
+        ><a class="logo" href="./index.html">anqi<i>.</i></a
+        ><a href="./career-planning-buddy.html" data-zh="下一个项目 →"
+          >Next project →</a
+        >
       </footer>
-    </div>
-    <dialog aria-labelledby="dialogTitle">
-      <form method="dialog"><button aria-label="Close">✕</button></form>
-      <h2 id="dialogTitle"></h2>
-      <p></p>
-      <a class="more" href="https://github.com/HHHAnQi">View GitHub ↗</a>
+    </main>
+    <dialog aria-labelledby="viewerTitle">
+      <div class="viewer-bar">
+        <span id="viewerTitle"></span
+        ><button class="scale" type="button">+</button
+        ><button class="close" aria-label="Close">×</button>
+      </div>
+      <div class="viewport"><img alt="" /></div>
     </dialog>
     <script src="./language.js"></script>
-    <script src="./shared.js"></script>
-    <script src="./detail.js"></script>
+    <script src="./project.js"></script>
   </body>
 </html>

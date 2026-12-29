@@ -51,11 +51,14 @@ test("V2.2 language switch and navigation", async ({ page }) => {
   await expect(page.locator("nav [aria-current]")).toHaveText("项目");
   await expect(page.locator(".project .more")).toHaveCount(2);
   await page.locator(".project a").first().click();
-  await page.locator(".steps button").first().click();
-  await expect(page.locator(".cta")).toHaveText("搜索我的文档");
+  await expect(page.locator(".hero h2")).toHaveText(
+    "让技术文档成为可追溯的问答服务",
+  );
+  await page.locator(".tabs button").first().press("ArrowRight");
+  await expect(page.locator("#caption")).toContainText("文档列表");
   await page.locator("#language").click();
-  await expect(page.locator(".cta")).toHaveText("Search my documents");
-  await expect(page.locator(".repo a").last()).toHaveAttribute(
+  await expect(page.locator("#caption")).toContainText("Document list");
+  await expect(page.locator(".hero .links a").last()).toHaveAttribute(
     "href",
     /KiwiRAG\/blob\/main\/README\.md$/,
   );

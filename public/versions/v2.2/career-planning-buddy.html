@@ -1,103 +1,295 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><meta name="robots" content="noindex" /><title>
-    Career Planning Buddy — Anqi Hu · V2.2 preview
-  </title>
-  <link rel="stylesheet" href="./home.css" />
-  <link rel="stylesheet" href="./inner.css" />
-  <link rel="stylesheet" href="./detail.css" />
-  <body id="top" class="career-planning-buddy build">
-    <div class="wrap">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Career Planning Buddy — Anqi Hu · V2.2 preview</title>
+    <link rel="stylesheet" href="./project.css" />
+  </head>
+  <body
+    id="top"
+    class="career-planning-buddy"
+    style="--ink: #995021; --wash: #f8e8d9"
+  >
+    <main>
       <header>
-        <a class="logo" href="./index.html" aria-label="Anqi home"
-          >anqi<span>.</span></a
-        >
-        <nav aria-label="Main navigation">
-          <a aria-current="page" href="./work.html">Work</a
-          ><a href="./research.html">Research</a
-          ><button data-info="about">About</button
-          ><button class="outline" data-info="cv">CV ↗</button>
-          <button id="language" lang="zh-CN">中文</button>
+        <a class="logo" href="./index.html">anqi<i>.</i></a>
+        <nav>
+          <a href="./work.html" data-zh="全部项目">All work</a
+          ><a href="#overview" data-zh="产品界面">Screens</a
+          ><a href="#journey" data-zh="用户旅程">User journey</a
+          ><a href="#product" data-zh="产品架构">Product architecture</a
+          ><a href="#release" data-zh="验证与边界">Validation</a
+          ><button class="lang" id="language" lang="zh-CN">中文</button>
         </nav>
       </header>
-      <main id="main">
-        <a class="back" href="./work.html">← &nbsp;All work</a>
-        <div class="intro">
-          <div>
-            <div class="eyebrow">AI application engineering</div>
-            <h1>Career Planning <em>Buddy</em></h1>
-            <p>Turn interview feedback into a practice plan you can revise.</p>
-            <div class="repo">
-              <a
-                class="outline"
-                href="https://github.com/HHHAnQi/career-planning-buddy"
-                >GitHub ↗</a
-              ><a
-                class="more"
-                href="https://github.com/HHHAnQi/career-planning-buddy/blob/main/README.md"
-                >README ↗</a
-              >
-            </div>
-          </div>
-          <img src="art/career-planning-buddy-hero.svg" alt="" />
-        </div>
-        <div class="row">
-          <h2>Product walkthrough</h2>
-          <small>Illustrative demo</small>
-        </div>
-        <div class="stage">
-          <div class="window">
-            <strong class="brand"
-              ><img src="art/career-planning-buddy-hero.svg" alt="" />Career
-              Planning Buddy</strong
+      <div class="hero">
+        <div>
+          <small data-zh="求职搭子 / 开源">Career coaching / Open source</small>
+          <h1>Career Planning <em>Buddy</em></h1>
+          <h2 data-zh="让每一周的求职准备都接得上上一周">
+            A job search plan that remembers last week
+          </h2>
+          <p
+            data-zh="面向计算机专业学生的求职工作台。学生围绕目标岗位安排每周练习，用面试原答复盘，再把核实过的经历写回简历，下一轮训练沿用更新后的材料。"
+          >
+            A workspace for computer science students preparing for specific
+            roles. Plan a week of practice, review interview responses and carry
+            verified experience into the next résumé revision.
+          </p>
+          <div class="links">
+            <a
+              href="https://github.com/HHHAnQi/career-planning-buddy"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub ↗</a
+            >　<a
+              href="https://github.com/HHHAnQi/career-planning-buddy/blob/main/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >README ↗</a
             >
-            <div id="scene" aria-live="polite"></div>
           </div>
         </div>
-        <div class="steps" role="group" aria-label="Walkthrough steps">
-          <button aria-pressed="false" aria-controls="scene">
-            <span>01</span> Set a goal</button
-          ><button aria-pressed="false" aria-controls="scene">
-            <span>02</span> Practice</button
-          ><button aria-pressed="true" aria-controls="scene">
-            <span>03</span> Revise plan
+        <img src="art/career-planning-buddy-hero.svg" alt="" />
+      </div>
+      <section id="overview">
+        <div class="intro">
+          <h2 data-zh="从目标岗位到今天的任务">
+            From a target role to today’s work
+          </h2>
+          <p
+            data-zh="工作台汇总目标岗位、当前简历、计划进度和最近一次面试。学生打开页面就能看到待办任务及推荐依据。"
+          >
+            The workspace brings together the target role, current résumé, plan
+            progress and latest interview. Students can see what to do next and
+            why.
+          </p>
+        </div>
+        <div class="tabs">
+          <button
+            data-image="art/workspace.png"
+            data-caption="The workspace brings together materials, plans and interview progress."
+            aria-pressed="true"
+            data-zh-caption="工作台汇总求职材料、规划与面试进度。"
+            data-zh="工作台"
+          >
+            Workspace</button
+          ><button
+            data-image="art/materials.png"
+            data-caption="Review suggestions individually and retain résumé versions."
+            aria-pressed="false"
+            data-zh-caption="逐项审核修改建议，保留简历版本。"
+            data-zh="简历建议"
+          >
+            Résumé</button
+          ><button
+            data-image="art/interview-room.png"
+            data-caption="Practice against a selected résumé and job description."
+            aria-pressed="false"
+            data-zh-caption="围绕已选简历与岗位进行面试练习。"
+            data-zh="模拟面试"
+          >
+            Practice</button
+          ><button
+            data-image="art/interview-report.png"
+            data-caption="Trace coaching suggestions back to the original responses."
+            aria-pressed="false"
+            data-zh-caption="从原回答回看表现与训练建议。"
+            data-zh="面试报告"
+          >
+            Report
           </button>
         </div>
-        <div class="band">
-          <h2>Engineering notes</h2>
-          <div class="takeaways">
+        <div class="display">
+          <img
+            class="zoom"
+            alt="Workspace"
+            src="art/workspace.png"
+            data-zh-alt="工作台"
+          />
+        </div>
+        <aside>
+          <span
+            id="caption"
+            aria-live="polite"
+            data-zh="工作台汇总求职材料、规划与面试进度。"
+            >The workspace brings together materials, plans and interview
+            progress.</span
+          ><button class="expand" data-zh="放大查看 ↗">Enlarge ↗</button>
+        </aside>
+      </section>
+      <section class="figurepart" id="journey">
+        <div class="intro">
+          <div>
+            <small data-zh="01　/　用户旅程">01　/　User journey</small>
+            <h2 data-zh="从选定岗位到下一次复测">
+              From choosing a role to practicing again
+            </h2>
+          </div>
+          <p
+            data-zh="每次练习都会留下下一步能用的材料。学生可以回看原回答，决定接受哪些修改，再用更新后的简历做下一轮模拟面试。"
+          >
+            Each session leaves something the student can use again. Students
+            revisit an answer, decide which edits to keep and practice with the
+            updated résumé.
+          </p>
+        </div>
+        <img
+          class="map zoom"
+          src="diagrams/career-planning-buddy-journey-en.svg"
+          alt="From choosing a role to practicing again"
+          data-zh-alt="从选定岗位到下一次复测"
+        />
+        <aside>
+          <span data-zh="依据产品功能绘制的典型旅程，问题为场景示意。"
+            >A representative journey based on product features. Questions are
+            illustrative.</span
+          ><button class="expand" data-zh="放大查看 ↗">Enlarge ↗</button>
+        </aside>
+      </section>
+      <section class="figurepart" id="product">
+        <div class="intro">
+          <div>
+            <small data-zh="02　/　产品架构">02　/　Product architecture</small>
+            <h2 data-zh="计划、材料和面试如何衔接">
+              Connecting plans, materials and interviews
+            </h2>
+          </div>
+          <p
+            data-zh="工作台把长期方向拆成每周任务。材料管理保留简历版本和岗位快照，让学生回看报告时知道当时用的是哪一版材料。"
+          >
+            The workspace turns a longer roadmap into weekly tasks. Résumé
+            versions and job snapshots preserve the context of each interview
+            report.
+          </p>
+        </div>
+        <img
+          class="map zoom"
+          src="diagrams/career-planning-buddy-product-en.svg"
+          alt="Connecting plans, materials and interviews"
+          data-zh-alt="计划、材料和面试如何衔接"
+        />
+        <aside>
+          <span data-zh="个人记忆支持跨任务延续，运行记录用于追踪单次任务。"
+            >Personal memory spans tasks. Run records preserve individual
+            sessions.</span
+          ><button class="expand" data-zh="放大查看 ↗">Enlarge ↗</button>
+        </aside>
+      </section>
+      <section class="fold">
+        <details>
+          <summary data-zh="查看技术架构　 /　Career Planning Buddy">
+            Explore technical architecture　 /　Career Planning Buddy
+          </summary>
+          <div class="intro">
             <div>
-              <h3>Persistent context</h3>
-              <p>Connect goals, materials and past sessions.</p>
+              <small data-zh="系统架构">System architecture</small>
+              <h2 data-zh="求职服务与智能体运行时">
+                Career services and agent runtime
+              </h2>
             </div>
-            <div>
-              <h3>User confirmation</h3>
-              <p>Let the user approve each change.</p>
-            </div>
+            <p
+              data-zh="FastAPI 处理业务请求，LangGraph 执行规划和校验。PostgreSQL 同时保存业务记录、运行检查点和异步任务，无需单独的消息队列。"
+            >
+              FastAPI handles application requests. LangGraph plans and
+              validates. PostgreSQL stores product data, checkpoints and
+              asynchronous jobs without a separate queue.
+            </p>
+          </div>
+          <img
+            class="map zoom"
+            alt="Career services and agent runtime"
+            src="art/career-planning-buddy-en.svg"
+            data-zh-alt="求职服务与智能体运行时"
+          />
+          <aside>
+            <span data-zh="实线表示主路径，虚线表示辅助、反馈或可选路径。"
+              >Solid lines show primary paths. Dashed lines show supporting,
+              return or optional paths.</span
+            ><button class="expand" data-zh="放大查看 ↗">Enlarge ↗</button>
+          </aside>
+        </details>
+      </section>
+      <section id="design">
+        <small data-zh="关键设计决策">Design decisions</small>
+        <div class="columns">
+          <div>
+            <h3 data-zh="长期方向与每周执行分开管理">
+              Plan in weeks, adjust daily
+            </h3>
+            <p
+              data-zh="求职路线覆盖一到八周，执行计划固定为七天。学生记录每天的完成情况，复盘后可以生成新版计划，同时保留之前的安排，方便比较进展。"
+            >
+              A one-to-eight-week roadmap sets direction. Each seven-day plan
+              turns it into daily tasks. Students log progress, review the week
+              and create a new plan without losing earlier versions.
+            </p>
+          </div>
+          <div>
+            <h3 data-zh="面试反馈能追溯到原回答">
+              Tie feedback to the original answer
+            </h3>
+            <p
+              data-zh="每场面试固定使用当时的简历和岗位描述，生成四到六道题并支持追问。报告保留回答证据，学生可以跨场次比较，也能逐条决定是否接受简历修改。"
+            >
+              Each session uses a fixed résumé and job description for four to
+              six questions and follow-ups. Reports retain answer excerpts for
+              comparison across sessions. Students approve résumé changes
+              individually.
+            </p>
           </div>
         </div>
-      </main>
-      <footer>
-        <a class="logo" href="./index.html">anqi<span>.</span></a>
-        <div class="links">
-          <button data-info="email">Email ↗</button
-          ><a href="https://github.com/HHHAnQi">GitHub ↗</a
-          ><button data-info="cv">CV ↗</button>
+      </section>
+      <section id="release">
+        <div class="intro">
+          <div>
+            <small data-zh="验证与边界">Validation &amp; limits</small>
+            <h2 data-zh="计划如何通过质量检查">How plans are checked</h2>
+          </div>
+          <p
+            data-zh="规划工作流先检查生成结果，遇到缺项时尝试修复或使用备用路径。若任务中断，系统只复用同次运行里输入匹配的检查点，避免新简历沿用旧结论。"
+          >
+            The planning workflow validates its output and can repair an
+            incomplete plan or use a fallback. After an interruption, it reuses
+            checkpoints only when inputs match within the same run.
+          </p>
         </div>
-        <a href="#top">Back to top ↑</a>
+        <div class="evidence">
+          <b data-zh="发布评测">Release evaluation</b
+          ><span
+            data-zh="30 个用例各运行三次，90 次真实模型运行中有 80 次通过全部必检项。"
+            >Across 30 cases repeated three times, 80 of 90 live-model runs
+            passed every required check.</span
+          ><b data-zh="指标含义">What the test measures</b
+          ><span
+            data-zh="评测覆盖计划、澄清和安全拒答等输出。尚无关于面试通过率或录用率的用户研究。"
+            >The checks cover plans, clarification and safe refusals. Interview
+            and hiring outcomes have not been measured.</span
+          >
+        </div>
+        <aside
+          data-zh="项目资料　interviews.py / graph.py / v0.3 release evidence"
+        >
+          Project records　interviews.py / graph.py / v0.3 release evidence
+        </aside>
+      </section>
+      <footer>
+        <a class="top" href="#top" data-zh="返回顶部 ↑">Back to top ↑</a
+        ><a class="logo" href="./index.html">anqi<i>.</i></a
+        ><a href="./boss-ai.html" data-zh="下一个项目 →">Next project →</a>
       </footer>
-    </div>
-    <dialog aria-labelledby="dialogTitle">
-      <form method="dialog"><button aria-label="Close">✕</button></form>
-      <h2 id="dialogTitle"></h2>
-      <p></p>
-      <a class="more" href="https://github.com/HHHAnQi">View GitHub ↗</a>
+    </main>
+    <dialog aria-labelledby="viewerTitle">
+      <div class="viewer-bar">
+        <span id="viewerTitle"></span
+        ><button class="scale" type="button">+</button
+        ><button class="close" aria-label="Close">×</button>
+      </div>
+      <div class="viewport"><img alt="" /></div>
     </dialog>
     <script src="./language.js"></script>
-    <script src="./shared.js"></script>
-    <script src="./detail.js"></script>
+    <script src="./project.js"></script>
   </body>
 </html>

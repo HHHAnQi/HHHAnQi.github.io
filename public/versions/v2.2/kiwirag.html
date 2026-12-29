@@ -1,103 +1,245 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><meta name="robots" content="noindex" /><title>
-    KiwiRAG — Anqi Hu · V2.2 preview
-  </title>
-  <link rel="stylesheet" href="./home.css" />
-  <link rel="stylesheet" href="./inner.css" />
-  <link rel="stylesheet" href="./detail.css" />
-  <body id="top" class="kiwirag build">
-    <div class="wrap">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>KiwiRAG — Anqi Hu · V2.2 preview</title>
+    <link rel="stylesheet" href="./project.css" />
+  </head>
+  <body id="top" class="kiwirag" style="--ink: #006254; --wash: #dcf1e7">
+    <main>
       <header>
-        <a class="logo" href="./index.html" aria-label="Anqi home"
-          >anqi<span>.</span></a
-        >
-        <nav aria-label="Main navigation">
-          <a aria-current="page" href="./work.html">Work</a
-          ><a href="./research.html">Research</a
-          ><button data-info="about">About</button
-          ><button class="outline" data-info="cv">CV ↗</button>
-          <button id="language" lang="zh-CN">中文</button>
+        <a class="logo" href="./index.html">anqi<i>.</i></a>
+        <nav>
+          <a href="./work.html" data-zh="全部项目">All work</a
+          ><a href="#overview" data-zh="产品界面">Screens</a
+          ><a href="#tech" data-zh="技术架构">Technical architecture</a
+          ><a href="#product" data-zh="产品架构">Product architecture</a
+          ><a href="#release" data-zh="验证与边界">Validation</a
+          ><button class="lang" id="language" lang="zh-CN">中文</button>
         </nav>
       </header>
-      <main id="main">
-        <a class="back" href="./work.html">← &nbsp;All work</a>
-        <div class="intro">
-          <div>
-            <div class="eyebrow">Knowledge retrieval</div>
-            <h1>Kiwi<em>RAG</em></h1>
-            <p>
-              How can readers check an answer without searching the entire
-              document?
-            </p>
-            <div class="repo">
-              <a class="outline" href="https://github.com/HHHAnQi/KiwiRAG"
-                >GitHub ↗</a
-              ><a
-                class="more"
-                href="https://github.com/HHHAnQi/KiwiRAG/blob/main/README.md"
-                >README ↗</a
-              >
-            </div>
-          </div>
-          <img src="art/kiwirag-hero.svg" alt="" />
-        </div>
-        <div class="row">
-          <h2>Product walkthrough</h2>
-          <small>Illustrative demo</small>
-        </div>
-        <div class="stage">
-          <div class="window">
-            <strong class="brand"
-              ><img src="art/kiwirag-hero.svg" alt="" />KiwiRAG</strong
+      <div class="hero">
+        <div>
+          <small data-zh="知识库基础设施 / 开源"
+            >Knowledge infrastructure / Open source</small
+          >
+          <h1>Kiwi<em>RAG</em></h1>
+          <h2 data-zh="让技术文档成为可追溯的问答服务">
+            From technical documents to answers with sources
+          </h2>
+          <p
+            data-zh="KiwiRAG 为团队提供私有知识库的文档接入、检索与问答服务。读者可以从引用回到原文，维护者可以沿着一次请求的记录定位问题。"
+          >
+            KiwiRAG ingests, indexes and searches a team’s private
+            documentation. Readers can follow citations back to the text.
+            Maintainers can trace each request through retrieval and generation.
+          </p>
+          <div class="links">
+            <a
+              href="https://github.com/HHHAnQi/KiwiRAG"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub ↗</a
+            >　<a
+              href="https://github.com/HHHAnQi/KiwiRAG/blob/main/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >README ↗</a
             >
-            <div id="scene" aria-live="polite"></div>
           </div>
         </div>
-        <div class="steps" role="group" aria-label="Walkthrough steps">
-          <button aria-pressed="false" aria-controls="scene">
-            <span>01</span> Ask</button
-          ><button aria-pressed="false" aria-controls="scene">
-            <span>02</span> Retrieve</button
-          ><button aria-pressed="true" aria-controls="scene">
-            <span>03</span> Inspect evidence
+        <img src="art/kiwirag-hero.svg" alt="" />
+      </div>
+      <section id="overview">
+        <small data-zh="产品界面">Product screens</small>
+        <h2 data-zh="知识库与评测工具">Library and evaluation tools</h2>
+        <div class="tabs">
+          <button
+            data-image="art/reliability.png"
+            data-caption="KiwiOps dashboard comparing answers, tool calls and citations."
+            aria-pressed="true"
+            data-zh-caption="KiwiOps 评测看板，对照回答、工具调用和引用核验结果。"
+            data-zh="可靠性看板"
+          >
+            Reliability</button
+          ><button
+            data-image="art/knowledge-management.png"
+            data-caption="Document list, index status and chat entry from the project documentation."
+            aria-pressed="false"
+            data-zh-caption="项目文档实拍，展示文档列表、索引状态与问答入口。"
+            data-zh="知识库"
+          >
+            Library</button
+          ><button
+            data-image="art/grounding.png"
+            data-caption="Compare retrieval strategies and inspect individual cases."
+            aria-pressed="false"
+            data-zh-caption="查看不同检索策略的证据命中和逐题回放。"
+            data-zh="证据核验"
+          >
+            Grounding
           </button>
         </div>
-        <div class="band">
-          <h2>Engineering notes</h2>
-          <div class="takeaways">
-            <div>
-              <h3>Hybrid search</h3>
-              <p>Combine keyword and semantic matches.</p>
-            </div>
-            <div>
-              <h3>Access control</h3>
-              <p>Check permissions before showing a passage.</p>
-            </div>
+        <div class="display">
+          <img
+            class="zoom"
+            alt="Reliability"
+            src="art/reliability.png"
+            data-zh-alt="可靠性看板"
+          />
+        </div>
+        <aside>
+          <span
+            id="caption"
+            aria-live="polite"
+            data-zh="KiwiOps 评测看板，对照回答、工具调用和引用核验结果。"
+            >KiwiOps dashboard comparing answers, tool calls and
+            citations.</span
+          ><button class="expand" data-zh="放大查看 ↗">Enlarge ↗</button>
+        </aside>
+      </section>
+      <section class="figurepart" id="tech">
+        <div class="intro">
+          <div>
+            <small data-zh="01　/　技术架构"
+              >01　/　Technical architecture</small
+            >
+            <h2 data-zh="两条路径，共用一份文档记录">
+              Two paths, one document record
+            </h2>
+          </div>
+          <p
+            data-zh="文档在后台解析和建索引，问答服务在线检索。MySQL 保存文档和权限，Milvus 提供可重建的索引。检索后再核对租户、删除状态和版本。"
+          >
+            Documents are parsed and indexed in the background. Live queries
+            search a rebuildable Milvus index, then check each match against the
+            tenant, deletion status and version in MySQL.
+          </p>
+        </div>
+        <img
+          class="map zoom"
+          src="diagrams/kiwirag-tech-en.svg"
+          alt="Two paths, one document record"
+          data-zh-alt="两条路径，共用一份文档记录"
+        />
+        <aside>
+          <span data-zh="实线表示主路径，虚线表示校验、异常处理与运行支持。"
+            >Solid arrows show the main paths. Dashed lines mark checks,
+            exceptions and supporting services.</span
+          ><button class="expand" data-zh="放大查看 ↗">Enlarge ↗</button>
+        </aside>
+      </section>
+      <section class="figurepart" id="product">
+        <div class="intro">
+          <div>
+            <small data-zh="02　/　产品架构">02　/　Product architecture</small>
+            <h2 data-zh="从读者查证到维护者排障">
+              From checking a source to tracing a failure
+            </h2>
+          </div>
+          <p
+            data-zh="读者从答案回到原始段落，知识库维护者检查文档是否入库，开发者沿请求记录定位检索和生成环节的问题。"
+          >
+            Readers can open the original passage, maintainers can check
+            indexing status, and developers can trace an answer through
+            retrieval and generation.
+          </p>
+        </div>
+        <img
+          class="map zoom"
+          src="diagrams/kiwirag-product-en.svg"
+          alt="From checking a source to tracing a failure"
+          data-zh-alt="从读者查证到维护者排障"
+        />
+        <aside>
+          <span data-zh="产品能力分层，按用户入口、处理能力和运行保障组织。"
+            >Capabilities grouped by user experience, processing and operational
+            safeguards.</span
+          ><button class="expand" data-zh="放大查看 ↗">Enlarge ↗</button>
+        </aside>
+      </section>
+      <section id="design">
+        <small data-zh="关键设计决策">Design decisions</small>
+        <div class="columns">
+          <div>
+            <h3 data-zh="接入中断后，从检查点继续">
+              Resume interrupted imports
+            </h3>
+            <p
+              data-zh="上传记录与待发送事件一起写入数据库。解析进程异常退出后，系统在租约过期时回收任务，从检查点恢复。反复失败的消息进入死信队列，供维护者排查。"
+            >
+              The database stores the upload and its pending event together. If
+              a parser stops, another worker can reclaim the task after the
+              lease expires. Checkpoints preserve progress. Repeated failures go
+              to a dead-letter queue for inspection.
+            </p>
+          </div>
+          <div>
+            <h3 data-zh="保留回答与原文的对应关系">
+              Keep citations aligned with the text
+            </h3>
+            <p
+              data-zh="检索服务合并语义和关键词结果，再对候选段落重排。上下文超出预算时，系统同步调整引用编号，读者点击的出处仍对应模型实际看到的段落。"
+            >
+              Retrieval combines semantic and keyword matches, then reranks
+              candidate passages. When the context budget forces a cut, citation
+              numbers are realigned with the passages actually sent to the
+              model.
+            </p>
           </div>
         </div>
-      </main>
-      <footer>
-        <a class="logo" href="./index.html">anqi<span>.</span></a>
-        <div class="links">
-          <button data-info="email">Email ↗</button
-          ><a href="https://github.com/HHHAnQi">GitHub ↗</a
-          ><button data-info="cv">CV ↗</button>
+      </section>
+      <section id="release">
+        <div class="intro">
+          <div>
+            <small data-zh="验证与边界">Validation &amp; limits</small>
+            <h2 data-zh="默认路径的选择">Choosing the default path</h2>
+          </div>
+          <p
+            data-zh="在这组技术文档上，多轮检索与单轮方案的质量接近，延迟却约为后者的 2.8 倍。当前默认采用 Classic RAG，保留 Agentic RAG 供进一步实验。"
+          >
+            On this technical corpus, iterative retrieval delivered similar
+            quality at roughly 2.8 times the latency. Classic RAG remains the
+            default. Agentic RAG is available for experiments.
+          </p>
         </div>
-        <a href="#top">Back to top ↑</a>
+        <div class="evidence">
+          <b data-zh="检索评测">Retrieval</b
+          ><span
+            data-zh="固定 80 题，连续三轮每轮有 74 题在前五个结果中找到标注证据。"
+            >In three runs on the same 80 questions, 74 had labeled evidence in
+            the top five each time.</span
+          ><b data-zh="故障演练">Fault injection</b
+          ><span
+            data-zh="本地环境完成解析进程崩溃、异常消息和重复投递三类故障验证。"
+            >Local tests covered parser crashes, malformed messages and
+            duplicate delivery.</span
+          >
+        </div>
+        <aside
+          data-zh="项目资料　RetrieveService.java / FAULT_INJECTION_REPORT.md / WHEN_TO_USE_AGENTIC_RAG.md"
+        >
+          Project records　RetrieveService.java / FAULT_INJECTION_REPORT.md /
+          WHEN_TO_USE_AGENTIC_RAG.md
+        </aside>
+      </section>
+      <footer>
+        <a class="top" href="#top" data-zh="返回顶部 ↑">Back to top ↑</a
+        ><a class="logo" href="./index.html">anqi<i>.</i></a
+        ><a href="./agentrelay.html" data-zh="下一个项目 →">Next project →</a>
       </footer>
-    </div>
-    <dialog aria-labelledby="dialogTitle">
-      <form method="dialog"><button aria-label="Close">✕</button></form>
-      <h2 id="dialogTitle"></h2>
-      <p></p>
-      <a class="more" href="https://github.com/HHHAnQi">View GitHub ↗</a>
+    </main>
+    <dialog aria-labelledby="viewerTitle">
+      <div class="viewer-bar">
+        <span id="viewerTitle"></span
+        ><button class="scale" type="button">+</button
+        ><button class="close" aria-label="Close">×</button>
+      </div>
+      <div class="viewport"><img alt="" /></div>
     </dialog>
     <script src="./language.js"></script>
-    <script src="./shared.js"></script>
-    <script src="./detail.js"></script>
+    <script src="./project.js"></script>
   </body>
 </html>

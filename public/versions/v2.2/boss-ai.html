@@ -1,94 +1,258 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><meta name="robots" content="noindex" /><title>
-    Boss-AI — Anqi Hu · V2.2 preview
-  </title>
-  <link rel="stylesheet" href="./home.css" />
-  <link rel="stylesheet" href="./inner.css" />
-  <link rel="stylesheet" href="./detail.css" />
-  <body id="top" class="boss-ai build">
-    <div class="wrap">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Boss-AI — Anqi Hu · V2.2 preview</title>
+    <link rel="stylesheet" href="./project.css" />
+  </head>
+  <body id="top" class="boss-ai" style="--ink: #235d95; --wash: #e0edf9">
+    <main>
       <header>
-        <a class="logo" href="./index.html" aria-label="Anqi home"
-          >anqi<span>.</span></a
-        >
-        <nav aria-label="Main navigation">
-          <a aria-current="page" href="./work.html">Work</a
-          ><a href="./research.html">Research</a
-          ><button data-info="about">About</button
-          ><button class="outline" data-info="cv">CV ↗</button>
-          <button id="language" lang="zh-CN">中文</button>
+        <a class="logo" href="./index.html">anqi<i>.</i></a>
+        <nav>
+          <a href="./work.html" data-zh="全部项目">All work</a
+          ><a href="#overview" data-zh="产品界面">Screens</a
+          ><a href="#flow" data-zh="业务泳道图">Workflow swimlanes</a
+          ><a href="#product" data-zh="产品架构">Product architecture</a
+          ><a href="#release" data-zh="验证与边界">Validation</a
+          ><button class="lang" id="language" lang="zh-CN">中文</button>
         </nav>
       </header>
-      <main id="main">
-        <a class="back" href="./work.html">← &nbsp;All work</a>
-        <div class="intro">
-          <div>
-            <div class="eyebrow">AI recruiting workspace</div>
-            <h1>Boss-<em>AI</em></h1>
-            <p>
-              Keep interview notes and source materials together for human
-              review.
-            </p>
-          </div>
-          <img src="art/boss-ai-hero.svg" alt="" />
+      <div class="hero">
+        <div>
+          <small data-zh="企业招聘工作台 / V1.3.1"
+            >Recruiting workspace / V1.3.1</small
+          >
+          <h1>Boss-<em>AI</em></h1>
+          <h2 data-zh="从简历初筛到面试，沿用同一套岗位标准">
+            One hiring brief from screening to interview
+          </h2>
+          <p
+            data-zh="招聘团队先确认岗位要求。Boss-AI 据此整理简历证据、标出待核实信息、准备沟通和面试材料。招聘人员保留每位候选人的记录和最终决定权。"
+          >
+            Recruiters confirm a role profile. Boss-AI uses it to organize
+            résumé evidence, flag unknowns and prepare outreach and interview
+            materials. Recruiters retain every application and make the final
+            decision.
+          </p>
         </div>
-        <div class="row">
-          <h2>Product walkthrough</h2>
-          <small>Illustrative demo</small>
-        </div>
-        <div class="stage">
-          <div class="window">
-            <strong class="brand"
-              ><img src="art/boss-ai-hero.svg" alt="" />Boss-AI</strong
-            >
-            <div id="scene" aria-live="polite"></div>
-          </div>
-        </div>
-        <div class="steps" role="group" aria-label="Walkthrough steps">
-          <button aria-pressed="false" aria-controls="scene">
-            <span>01</span> Define criteria</button
-          ><button aria-pressed="true" aria-controls="scene">
-            <span>02</span> Coordinate interviews</button
-          ><button aria-pressed="false" aria-controls="scene">
-            <span>03</span> Human review
+        <img src="art/boss-ai-hero.svg" alt="" />
+      </div>
+      <section id="overview">
+        <small data-zh="产品界面">Product screens</small>
+        <h2 data-zh="候选人工作台">Candidate workspace</h2>
+        <div class="tabs">
+          <button
+            data-image="art/candidates.png"
+            data-caption="Local sandbox with three built-in sample résumés before role matching."
+            aria-pressed="true"
+            data-zh-caption="本地沙箱实拍，使用内置的三份示例简历，尚未启用岗位匹配。"
+            data-zh="候选人轮盘"
+          >
+            Candidate cards</button
+          ><button
+            data-image="art/list.png"
+            data-caption="The same sample records with evidence and workflow status in list view."
+            aria-pressed="false"
+            data-zh-caption="同一组示例数据，列表展示简历依据与流程状态。"
+            data-zh="列表对比"
+          >
+            List view
           </button>
         </div>
-        <div class="band">
-          <h2>Engineering notes</h2>
-          <div class="takeaways">
+        <div class="display">
+          <img
+            class="zoom"
+            alt="Candidate cards"
+            src="art/candidates.png"
+            data-zh-alt="候选人轮盘"
+          />
+        </div>
+        <aside>
+          <span
+            id="caption"
+            aria-live="polite"
+            data-zh="本地沙箱实拍，使用内置的三份示例简历，尚未启用岗位匹配。"
+            >Local sandbox with three built-in sample résumés before role
+            matching.</span
+          ><button class="expand" data-zh="放大查看 ↗">Enlarge ↗</button>
+        </aside>
+      </section>
+      <section class="figurepart" id="flow">
+        <div class="intro">
+          <div>
+            <small data-zh="01　/　业务泳道图">01　/　Workflow swimlanes</small>
+            <h2 data-zh="从确认招聘标准到做出录用决定">
+              From role approval to a hiring decision
+            </h2>
+          </div>
+          <p
+            data-zh="招聘团队确认岗位画像，AI 助手整理证据与沟通草稿，面试官提交评价。图中沿一名进入面试的候选人展开，标出每个交接点。"
+          >
+            The team approves a role profile, the assistant prepares evidence
+            and outreach drafts, and interviewers record feedback. Follow one
+            applicant through the handoffs.
+          </p>
+        </div>
+        <img
+          class="map zoom"
+          src="diagrams/boss-ai-flow-en.svg"
+          alt="From role approval to a hiring decision"
+          data-zh-alt="从确认招聘标准到做出录用决定"
+        />
+        <aside>
+          <span data-zh="示例分工，可按团队职责调整。录用与淘汰只允许人工操作。"
+            >An illustrative division of responsibilities. Hiring and rejection
+            are human-only actions.</span
+          ><button class="expand" data-zh="放大查看 ↗">Enlarge ↗</button>
+        </aside>
+      </section>
+      <section class="figurepart" id="product">
+        <div class="intro">
+          <div>
+            <small data-zh="02　/　产品架构">02　/　Product architecture</small>
+            <h2 data-zh="同一份岗位画像贯穿招聘流程">
+              One role profile across the hiring process
+            </h2>
+          </div>
+          <p
+            data-zh="招聘人员可以分别复查达标、待核实和可捞回名单。系统保留所有导入记录，缺失信息单独列出，方便面试官追问。"
+          >
+            Recruiters can revisit qualified, unverified and recoverable
+            applications. Every record is retained, and missing evidence becomes
+            a follow-up question.
+          </p>
+        </div>
+        <img
+          class="map zoom"
+          src="diagrams/boss-ai-product-en.svg"
+          alt="One role profile across the hiring process"
+          data-zh-alt="同一份岗位画像贯穿招聘流程"
+        />
+        <aside>
+          <span data-zh="敏感字段在匹配前屏蔽，推荐理由可追溯到简历原文。"
+            >Sensitive fields are masked before matching. Recommendations link
+            back to résumé evidence.</span
+          ><button class="expand" data-zh="放大查看 ↗">Enlarge ↗</button>
+        </aside>
+      </section>
+      <section class="fold">
+        <details>
+          <summary data-zh="查看技术架构　 /　Boss-AI">
+            Explore technical architecture　 /　Boss-AI
+          </summary>
+          <div class="intro">
             <div>
-              <h3>Audit trail</h3>
-              <p>Record changes and reviewer actions.</p>
+              <small data-zh="系统架构">System architecture</small>
+              <h2 data-zh="招聘业务与租户隔离">
+                Recruiting services and tenant isolation
+              </h2>
             </div>
-            <div>
-              <h3>Human approval</h3>
-              <p>Keep hiring decisions with the review team.</p>
-            </div>
+            <p
+              data-zh="生产架构使用 PostgreSQL 行级安全策略隔离租户，索引进程异步处理任务。上方界面截图来自内存沙箱，未连接真实招聘渠道。"
+            >
+              The deployment design uses PostgreSQL row-level security and an
+              asynchronous indexing worker. The screens above use an in-memory
+              sandbox without live recruiting integrations.
+            </p>
+          </div>
+          <img
+            class="map zoom"
+            alt="Recruiting services and tenant isolation"
+            src="art/boss-ai-en.svg"
+            data-zh-alt="招聘业务与租户隔离"
+          />
+          <aside>
+            <span data-zh="实线表示主路径，虚线表示辅助、反馈或可选路径。"
+              >Solid lines show primary paths. Dashed lines show supporting,
+              return or optional paths.</span
+            ><button class="expand" data-zh="放大查看 ↗">Enlarge ↗</button>
+          </aside>
+        </details>
+      </section>
+      <section id="design">
+        <small data-zh="关键设计决策">Design decisions</small>
+        <div class="columns">
+          <div>
+            <h3 data-zh="岗位标准先由人确认">
+              Confirm criteria before matching
+            </h3>
+            <p
+              data-zh="系统澄清硬性条件、可培养项和否决项。招聘经理确认后，画像才可用于匹配。岗位要求变化时，旧版本保留，面试官可以回看当时采用的标准。"
+            >
+              The system clarifies mandatory, trainable and disqualifying
+              criteria. Only a confirmed profile can enter matching. Earlier
+              versions remain available when requirements change.
+            </p>
+          </div>
+          <div>
+            <h3 data-zh="推荐理由可以逐条核对">
+              Make each recommendation verifiable
+            </h3>
+            <p
+              data-zh="每条推荐可追溯到原文。排序由明确规则和检索排名共同计算，权重分别为 60% 和 40%。缺失的信息交给招聘人员核实，模型不直接给出最终分数。"
+            >
+              Recommendations cite the source text. Rules contribute 60% of the
+              ranking score and retrieval ranks contribute 40%. Recruiters
+              verify missing information. The model never sets the final score.
+            </p>
           </div>
         </div>
-      </main>
-      <footer>
-        <a class="logo" href="./index.html">anqi<span>.</span></a>
-        <div class="links">
-          <button data-info="email">Email ↗</button
-          ><a href="https://github.com/HHHAnQi">GitHub ↗</a
-          ><button data-info="cv">CV ↗</button>
+      </section>
+      <section id="release">
+        <div class="intro">
+          <div>
+            <small data-zh="验证与边界">Validation &amp; limits</small>
+            <h2 data-zh="关键操作由权限控制">
+              Who can move a candidate forward
+            </h2>
+          </div>
+          <p
+            data-zh="招聘状态机要求触达和推进面试经过审批，只有人可以录用或淘汰。渠道返回未知状态时，系统暂停并提示核实，避免重复发送。"
+          >
+            The workflow requires approval for outreach and interview
+            progression. Only a human can hire or reject. An unknown delivery
+            status pauses the workflow for review before another message can go
+            out.
+          </p>
         </div>
-        <a href="#top">Back to top ↑</a>
+        <div class="evidence">
+          <b data-zh="受控评测">Controlled evaluation</b
+          ><span
+            data-zh="3 个岗位共 120 份脱敏简历。每个岗位的 8 名标注匹配人选均进入该岗位的前十名。"
+            >Across 120 de-identified résumés and three roles, all eight
+            reference matches per role appeared in its top ten.</span
+          ><b data-zh="交付范围">Release scope</b
+          ><span
+            data-zh="当前流程在内置沙箱运行。尚未对接真实招聘渠道和企业 HR 系统，未验证实际录用效果。"
+            >The workflow runs in a sandbox. Live recruiting channels, HR
+            integrations and hiring outcomes remain untested.</span
+          >
+        </div>
+        <aside
+          data-zh="项目资料　three-bucket-matcher.ts / state-machine.ts / real-model-report.json"
+        >
+          Project records　three-bucket-matcher.ts / state-machine.ts /
+          real-model-report.json
+        </aside>
+      </section>
+      <footer>
+        <a class="top" href="#top" data-zh="返回顶部 ↑">Back to top ↑</a
+        ><a class="logo" href="./index.html">anqi<i>.</i></a
+        ><a href="./kiwirag.html" data-zh="下一个项目 →">Next project →</a>
       </footer>
-    </div>
-    <dialog aria-labelledby="dialogTitle">
-      <form method="dialog"><button aria-label="Close">✕</button></form>
-      <h2 id="dialogTitle"></h2>
-      <p></p>
-      <a class="more" href="https://github.com/HHHAnQi">View GitHub ↗</a>
+    </main>
+    <dialog aria-labelledby="viewerTitle">
+      <div class="viewer-bar">
+        <span id="viewerTitle"></span
+        ><button class="scale" type="button">+</button
+        ><button class="close" aria-label="Close">×</button>
+      </div>
+      <div class="viewport"><img alt="" /></div>
     </dialog>
     <script src="./language.js"></script>
-    <script src="./shared.js"></script>
-    <script src="./detail.js"></script>
+    <script src="./project.js"></script>
   </body>
 </html>
